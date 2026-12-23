@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio mockups</title>
+<meta name="description" content="Fifteen portfolio mockups for a game designer, a 3D artist and a 2D artist.">
+<style>
+:root{--ink:#1b1d1f;--soft:#5a5f63;--bg:#e9ebea;--line:#1b1d1f;--link:#0a46c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header,section{max-width:1360px;margin:0 auto;padding:0 32px}
+header{padding-top:48px;padding-bottom:40px}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+header p{max-width:62ch;margin:0 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{padding:10px 0;font-weight:600}
+section{border-top:2px solid var(--line);padding-top:22px;padding-bottom:64px}
+h2{font-size:30px;line-height:1.15;margin:0 0 4px}
+section>p{margin:0 0 28px;color:var(--soft);max-width:62ch}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:40px 32px}
+.shots{display:grid;grid-template-columns:1fr 21%;gap:10px;text-decoration:none}
+.shots img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border:1px solid #9aa09d;background:#cfd3d1}
+.shots img:first-child{aspect-ratio:16/10}
+h3{font-size:20px;line-height:1.25;margin:14px 0 2px}
+li p{margin:0 0 4px}
+.go{display:flex;gap:20px}
+.go a{padding:9px 0}
+@media(max-width:600px){header,section{padding-left:18px;padding-right:18px}header{padding-top:28px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fifteen portfolio mockups</h1>
+  <p>Design directions to react to, not finished sites. All names, projects and art are placeholders. Each one has a landing view, one project view and its own phone layout.</p>
+  <nav aria-label="Roles"><a href="#designer">Game designer</a><a href="#three">3D artist</a><a href="#two">2D artist</a></nav>
+</header>
+
+<section id="designer"><h2>Game designer</h2><p>Docs, systems diagrams, playable builds and process come first.</p><ul>
+<li><a class="shots" href="designer/rulebook.html" tabindex="-1" aria-hidden="true"><img src="screenshots/designer_rulebook_landing_1440.png" alt="" loading="lazy"><img src="screenshots/designer_rulebook_landing_390.png" alt="" loading="lazy"></a>
+  <h3>The Rulebook</h3><p>A printed board game rulebook: projects are components, sections are numbered rules.</p><div class="go"><a href="designer/rulebook.html">Landing</a><a href="designer/rulebook.html#project">Project view</a></div></li>
+<li><a class="shots" href="designer/node-graph.html" tabindex="-1" aria-hidden="true"><img src="screenshots/designer_node-graph_landing_1440.png" alt="" loading="lazy"><img src="screenshots/designer_node-graph_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Everything Is a System</h3><p>The landing page is itself a systems diagram you can trace.</p><div class="go"><a href="designer/node-graph.html">Landing</a><a href="designer/node-graph.html#project">Project view</a></div></li>
+<li><a class="shots" href="designer/pause-menu.html" tabindex="-1" aria-hidden="true"><img src="screenshots/designer_pause-menu_landing_1440.png" alt="" loading="lazy"><img src="screenshots/designer_pause-menu_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Paused</h3><p>A chunky pause menu with a quest log, skill tree, inventory and map.</p><div class="go"><a href="designer/pause-menu.html">Landing</a><a href="designer/pause-menu.html#project">Project view</a></div></li>
+<li><a class="shots" href="designer/text-adventure.html" tabindex="-1" aria-hidden="true"><img src="screenshots/designer_text-adventure_landing_1440.png" alt="" loading="lazy"><img src="screenshots/designer_text-adventure_landing_390.png" alt="" loading="lazy"></a>
+  <h3>You Are In A Portfolio</h3><p>A text adventure on a home-computer blue screen, with typed or tapped commands.</p><div class="go"><a href="designer/text-adventure.html">Landing</a><a href="designer/text-adventure.html#project">Project view</a></div></li>
+<li><a class="shots" href="designer/patch-notes.html" tabindex="-1" aria-hidden="true"><img src="screenshots/designer_patch-notes_landing_1440.png" alt="" loading="lazy"><img src="screenshots/designer_patch-notes_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Patch Notes</h3><p>A brutalist changelog where every project is a release and every change has a reason.</p><div class="go"><a href="designer/patch-notes.html">Landing</a><a href="designer/patch-notes.html#project">Project view</a></div></li>
+</ul></section>
+
+<section id="three"><h2>3D artist</h2><p>Turntables, wireframe against final, and breakdowns come first.</p><ul>
+<li><a class="shots" href="3d/viewport.html" tabindex="-1" aria-hidden="true"><img src="screenshots/3d_viewport_landing_1440.png" alt="" loading="lazy"><img src="screenshots/3d_viewport_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Viewport</h3><p>An invented 3D editor: pick objects in the outliner and switch shading modes.</p><div class="go"><a href="3d/viewport.html">Landing</a><a href="3d/viewport.html#project">Project view</a></div></li>
+<li><a class="shots" href="3d/chrome-y2k.html" tabindex="-1" aria-hidden="true"><img src="screenshots/3d_chrome-y2k_landing_1440.png" alt="" loading="lazy"><img src="screenshots/3d_chrome-y2k_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Chrome Y2K</h3><p>Liquid chrome, candy plastic and orbiting capsules from the year 2000.</p><div class="go"><a href="3d/chrome-y2k.html">Landing</a><a href="3d/chrome-y2k.html#project">Project view</a></div></li>
+<li><a class="shots" href="3d/model-kit.html" tabindex="-1" aria-hidden="true"><img src="screenshots/3d_model-kit_landing_1440.png" alt="" loading="lazy"><img src="screenshots/3d_model-kit_landing_390.png" alt="" loading="lazy"></a>
+  <h3>1:1 Scale Kit</h3><p>Projects are model kit boxes; the project page is the instruction sheet.</p><div class="go"><a href="3d/model-kit.html">Landing</a><a href="3d/model-kit.html#project">Project view</a></div></li>
+<li><a class="shots" href="3d/plinth-room.html" tabindex="-1" aria-hidden="true"><img src="screenshots/3d_plinth-room_landing_1440.png" alt="" loading="lazy"><img src="screenshots/3d_plinth-room_landing_390.png" alt="" loading="lazy"></a>
+  <h3>The Plinth Room</h3><p>A quiet daylight gallery with an X-ray lens that shows the wireframe.</p><div class="go"><a href="3d/plinth-room.html">Landing</a><a href="3d/plinth-room.html#project">Project view</a></div></li>
+<li><a class="shots" href="3d/uv-atlas.html" tabindex="-1" aria-hidden="true"><img src="screenshots/3d_uv-atlas_landing_1440.png" alt="" loading="lazy"><img src="screenshots/3d_uv-atlas_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Unwrapped</h3><p>The page is a loud UV checker, with content packed on it as islands.</p><div class="go"><a href="3d/uv-atlas.html">Landing</a><a href="3d/uv-atlas.html#project">Project view</a></div></li>
+</ul></section>
+
+<section id="two"><h2>2D artist</h2><p>The pictures come first, then a lightbox and sketch to final.</p><ul>
+<li><a class="shots" href="2d/sketchbook.html" tabindex="-1" aria-hidden="true"><img src="screenshots/2d_sketchbook_landing_1440.png" alt="" loading="lazy"><img src="screenshots/2d_sketchbook_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Sketchbook</h3><p>A spiral sketchbook on a cutting mat, with a wipe from sketch to final.</p><div class="go"><a href="2d/sketchbook.html">Landing</a><a href="2d/sketchbook.html#project">Project view</a></div></li>
+<li><a class="shots" href="2d/riso-zine.html" tabindex="-1" aria-hidden="true"><img src="screenshots/2d_riso-zine_landing_1440.png" alt="" loading="lazy"><img src="screenshots/2d_riso-zine_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Two-Colour Zine</h3><p>A dense two-ink riso zine whose printing plates switch on and off.</p><div class="go"><a href="2d/riso-zine.html">Landing</a><a href="2d/riso-zine.html#project">Project view</a></div></li>
+<li><a class="shots" href="2d/desktop-os.html" tabindex="-1" aria-hidden="true"><img src="screenshots/2d_desktop-os_landing_1440.png" alt="" loading="lazy"><img src="screenshots/2d_desktop-os_landing_390.png" alt="" loading="lazy"></a>
+  <h3>ArtistOS</h3><p>An invented 90s desktop with draggable windows and a layers palette.</p><div class="go"><a href="2d/desktop-os.html">Landing</a><a href="2d/desktop-os.html#project">Project view</a></div></li>
+<li><a class="shots" href="2d/big-editorial.html" tabindex="-1" aria-hidden="true"><img src="screenshots/2d_big-editorial_landing_1440.png" alt="" loading="lazy"><img src="screenshots/2d_big-editorial_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Issue 07</h3><p>A large-format art magazine with a huge masthead and a film-strip feature.</p><div class="go"><a href="2d/big-editorial.html">Landing</a><a href="2d/big-editorial.html#project">Project view</a></div></li>
+<li><a class="shots" href="2d/comic-page.html" tabindex="-1" aria-hidden="true"><img src="screenshots/2d_comic-page_landing_1440.png" alt="" loading="lazy"><img src="screenshots/2d_comic-page_landing_390.png" alt="" loading="lazy"></a>
+  <h3>Read Left to Right</h3><p>The portfolio is a comic page you can step from thumbnails to colour.</p><div class="go"><a href="2d/comic-page.html">Landing</a><a href="2d/comic-page.html#project">Project view</a></div></li>
+</ul></section>
+</body>
+</html>

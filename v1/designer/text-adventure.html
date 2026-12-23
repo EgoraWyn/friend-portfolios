@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Name — You Are In A Portfolio</title>
+<meta name="description" content="A game designer portfolio you play as a text adventure on a cobalt home computer, with rooms for projects, docs and builds.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2436C9;--edge:#8E9BFF;--w:#F5F6FF;--ex:#FFE14D;--it:#FF8A73;--h:'Pixelify Sans','VT323',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:23px/1.2 'VT323',ui-monospace,monospace;color:var(--w);background:var(--edge);padding:34px;height:100vh;min-height:700px}
+a{color:var(--ex)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px dashed var(--ex);outline-offset:2px}
+.screen{background:var(--blue);height:100%;display:grid;grid-template-columns:minmax(0,1fr) 470px;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.title{grid-column:1/-1;display:flex;justify-content:space-between;background:var(--w);color:var(--blue);padding:6px 22px;font:600 24px var(--h);gap:12px}
+.title a{color:var(--blue)}
+.term{display:flex;flex-direction:column;min-height:0;padding:14px 28px 16px}
+#log{flex:1;overflow-y:auto;scrollbar-color:var(--edge) transparent}
+#log p{margin:0 0 8px;max-width:64ch}
+#log .cmd{color:#BFC6FF;margin-top:12px}#log h2{font:600 30px var(--h);margin:4px 0}
+#log pre{font:19px/1.05 'VT323',monospace;margin:6px 0 10px;overflow-x:auto}
+.x{color:var(--ex)}.i{color:var(--it)}
+form{display:flex;gap:10px;border-top:3px solid var(--edge);padding-top:10px;align-items:center}
+input{flex:1;min-width:0;font:inherit;background:transparent;border:0;color:var(--w);caret-color:var(--ex);min-height:40px}
+input::placeholder{color:#AAB3FF}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:var(--blue);color:var(--w);border:2px solid var(--edge);padding:4px 14px;min-height:44px}
+.chips button:hover{background:var(--w);color:var(--blue)}
+aside{border-left:6px solid var(--edge);padding:16px 22px;overflow-y:auto}
+aside h3{font:600 24px var(--h);margin-bottom:6px}
+#map{width:100%;display:block}
+#map g{cursor:pointer}#map rect{fill:var(--blue);stroke:var(--w);stroke-width:3}#map text{fill:var(--w);font:21px 'VT323',monospace;text-anchor:middle}
+#map g.here rect{fill:var(--ex)}#map g.here text{fill:var(--blue)}
+.inv{margin-top:14px;border:3px double var(--w);padding:10px 14px}
+.compass{display:none}
+.box{border:6px double var(--w);padding:8px 16px;margin:8px 0;max-width:62ch}
+.build{display:block;border:3px dashed var(--it);color:var(--it);padding:22px;text-align:center;max-width:380px;margin:8px 0}
+svg.sm{display:block;width:100%;max-width:540px;height:auto;margin:6px 0}
+svg.sm rect,svg.sm circle{fill:none;stroke:var(--w);stroke-width:3}svg.sm path{fill:none;stroke:var(--ex);stroke-width:3}svg.sm text{fill:var(--w);font:19px 'VT323',monospace;text-anchor:middle}
+.prompt{position:sticky;bottom:0;background:var(--blue);padding-bottom:2px}
+/* Workshop: let the whole chapter show instead of scrolling inside the screen */
+body:has(#project){height:auto}body:has(#project) .screen{height:auto;min-height:calc(100vh - 68px);overflow:visible}
+body:has(#project) #log{overflow:visible}body:has(#project) .prompt{position:static;padding-bottom:10px}
+@media(max-width:820px){
+body{padding:10px;font-size:21px;height:100dvh;min-height:560px}
+.screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.title{font-size:18px;padding:6px 10px}.title span{display:none}
+aside{display:none}
+.compass{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:4px;padding:8px;border-bottom:4px solid var(--edge)}
+.compass button{background:var(--blue);color:var(--ex);border:2px solid var(--edge);min-height:44px;font-size:20px;line-height:1}
+.compass b{display:grid;place-items:center;background:var(--ex);color:var(--blue);font-weight:400;text-align:center;line-height:1}
+.term{padding:8px 12px 10px}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips button{flex:none}
+#log pre{font-size:15px}
+svg.sm text{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="screen" id="landing">
+  <header class="title"><b>YOU ARE IN A PORTFOLIO</b><span>Designer Name · game designer</span><a href="mailto:hello@example.com">hello@example.com</a></header>
+  <nav class="compass" aria-label="Compass">
+    <span></span><button data-c="go north">▲ N</button><span></span>
+    <button data-c="go west">◀ W</button><b id="where">FOYER</b><button data-c="go east">E ▶</button>
+    <span></span><button data-c="go south">▼ S</button><span></span>
+  </nav>
+  <section class="term">
+    <div id="log" aria-live="polite">
+      <p>PORTFOLIO BASIC v2.0 &nbsp; 64K RAM &nbsp; READY.</p>
+      <h2>THE FOYER</h2>
+      <p>You are standing in the portfolio of <b>Designer Name</b>, who designs games: loops, economies, levels. A desk holds a <span class="i">CV</span> and a half-eaten <span class="i">sandwich</span>.</p>
+      <p>Exits: <span class="x">NORTH</span> to the Workshop (Lantern Tax), <span class="x">EAST</span> to the Library (design docs), <span class="x">WEST</span> to the Arcade (playable builds), <span class="x">SOUTH</span> to the Graveyard (cut ideas).</p>
+      <p class="cmd">&gt; help</p>
+      <p>Try: <span class="x">look</span>, <span class="x">go north</span>, <span class="x">read doc</span>, <span class="x">play build</span>, <span class="x">take cv</span>. Or just tap the words below.</p>
+      <p class="cmd">&gt; look sandwich</p>
+      <p>Evidence of a playtest that ran long. 31 sessions, one lunch.</p>
+      <p class="cmd">&gt; _</p>
+    </div>
+    <div class="prompt">
+    <form id="f"><label for="in">&gt;</label><input id="in" autocomplete="off" placeholder="type a command, e.g. go north"></form>
+    <div class="chips">
+      <button data-c="look">look</button><button data-c="go north">go north</button><button data-c="read doc">read doc</button><button data-c="play build">play build</button><button data-c="take cv">take cv</button><button data-c="help">help</button>
+    </div>
+    </div>
+  </section>
+  <aside>
+    <h3>MAP</h3>
+    <svg id="map" viewBox="0 0 420 370" role="img" aria-label="Map of rooms">
+      <path d="M210 185V60M210 185H360M210 185H60M210 185V310" stroke="#8E9BFF" stroke-width="6" stroke-dasharray="10 6" fill="none"/>
+      <g data-r="workshop"><rect x="140" y="20" width="140" height="70"/><text x="210" y="52">WORKSHOP</text><text x="210" y="74">Lantern Tax</text></g>
+      <g data-r="foyer" class="here"><rect x="140" y="150" width="140" height="70"/><text x="210" y="182">FOYER</text><text x="210" y="204">start</text></g>
+      <g data-r="library"><rect x="305" y="150" width="110" height="70"/><text x="360" y="182">LIBRARY</text><text x="360" y="204">docs</text></g>
+      <g data-r="arcade"><rect x="5" y="150" width="110" height="70"/><text x="60" y="182">ARCADE</text><text x="60" y="204">builds</text></g>
+      <g data-r="graveyard"><rect x="140" y="280" width="140" height="70"/><text x="210" y="312">GRAVEYARD</text><text x="210" y="334">cut ideas</text></g>
+    </svg>
+    <div class="inv"><b>INVENTORY</b><br><span class="i" id="bag">nothing (yet)</span></div>
+    <p style="margin-top:14px">Rooms also open with one click.<br><a href="#project">Jump to the Workshop →</a></p>
+  </aside>
+</div>
+
+<template id="workshop">
+  <h2>THE WORKSHOP — LANTERN TAX</h2>
+  <p>A cramped room lit by one lamp. A <span class="i">diagram</span> is chalked on the wall, a <span class="i">design doc</span> lies in a box, and a <span class="i">build</span> hums in the corner. Exit: <span class="x">SOUTH</span>.</p>
+  <p><span class="x">THE PROBLEM:</span> players hoarded coins and never took a risk. Fix: lamp oil is money, health AND sight. Spend it and the world shrinks.</p>
+  <p class="cmd">&gt; examine diagram</p>
+  <svg class="sm" viewBox="0 0 660 260" role="img" aria-label="State machine of a night: lit, dim, dark, paid">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" style="fill:#FFE14D;stroke:none"/></marker></defs>
+    <rect x="20" y="90" width="130" height="64"/><rect x="265" y="90" width="130" height="64"/><rect x="510" y="90" width="130" height="64"/><rect x="265" y="190" width="130" height="50"/>
+    <g marker-end="url(#a)"><path d="M150 110h112"/><path d="M265 138H153"/><path d="M395 122h112"/><path d="M330 154v34"/><path d="M575 90C560 10 120 10 85 88"/></g>
+    <text x="85" y="120">LIT</text><text x="85" y="142">oil 4+</text><text x="330" y="120">DIM</text><text x="330" y="142">oil 1-3</text><text x="575" y="120">DARK</text><text x="575" y="142">1 turn left</text><text x="330" y="222">GAME OVER</text>
+    <text x="207" y="100">spend</text><text x="207" y="162">trade</text><text x="452" y="112">oil = 0</text><text x="420" y="178" style="text-anchor:start">tax unpaid</text><text x="330" y="24">reach the Lamp House: pay tax, +1 night</text>
+  </svg>
+  <p class="cmd">&gt; read doc</p>
+  <div class="box"><b>LANTERN TAX / DESIGN DOC v0.14 / §4</b><br>sight_radius = 1 + oil / 3<br>night_tax = 2 + night<br>Rule: never add a second currency. A second currency is a place to hide from the first one.</div>
+  <p class="cmd">&gt; play build</p>
+  <span class="build">[ PLAYABLE BUILD 16:9 ]<br>v0.14 · browser · 10 min</span>
+  <p class="cmd">&gt; ask about failures</p>
+  <p><span class="i">THE OIL BANK (died in build 0.9).</span> You could store oil safely. Every tester did, then walked slowly and safely and had a boring time. It was removed. <b>What changed:</b> bribes now give you a reason to save that is also a gamble.</p>
+  <p><span class="i">WHAT PLAYTESTS CHANGED:</span> start oil 20 → 10. Trade 1:1 → 2:3. Instant death → one dark turn to limp home.</p>
+  <p><a href="#">&lt; go south, back to the Foyer</a></p>
+</template>
+
+<script>
+const log=document.getElementById('log'),bag=document.getElementById('bag'),intro=log.innerHTML;
+const R={
+foyer:{n:'THE FOYER',d:'The entrance. A <span class="i">CV</span> sits on the desk. Exits: <span class="x">NORTH</span> Workshop, <span class="x">EAST</span> Library, <span class="x">WEST</span> Arcade, <span class="x">SOUTH</span> Graveyard.',go:{north:'workshop',east:'library',west:'arcade',south:'graveyard'}},
+workshop:{n:'THE WORKSHOP',go:{south:'foyer'}},
+library:{n:'THE LIBRARY',d:'Shelves of <span class="i">design docs</span>: economy one-pager, stove state machine (Kettle Siege), teaching order (Moss Circuit), Night Ferry passenger sheet. Exit: <span class="x">WEST</span>.',go:{west:'foyer'}},
+arcade:{n:'THE ARCADE',d:'Four cabinets, each with a <span class="i">build</span>: Lantern Tax 0.14, Kettle Siege 1.0, Moss Circuit 0.7, Night Ferry (paper, print it). Exit: <span class="x">EAST</span>.',go:{east:'foyer'}},
+graveyard:{n:'THE GRAVEYARD',d:'Headstones: OIL BANK. SECOND CURRENCY. THE 9-PAGE TUTORIAL. A FISHING MINIGAME (nobody asked). Exit: <span class="x">NORTH</span>.',go:{north:'foyer'}}};
+let room='foyer';
+const add=(h,c)=>{const p=document.createElement('div');p.innerHTML=h;if(c)p.className=c;else p.style.margin='0 0 8px';log.append(p);return p};
+function enter(r){
+  room=r;
+  document.querySelectorAll('#map g').forEach(g=>g.classList.toggle('here',g.dataset.r===r));
+  document.getElementById('where').textContent=r.toUpperCase();
+  if(r==='workshop'){log.innerHTML=document.getElementById('workshop').innerHTML;log.parentNode.id='project';log.scrollTop=0;scrollTo(0,0);return}
+  log.parentNode.removeAttribute('id');
+  add('<h2>'+R[r].n+'</h2><p>'+R[r].d+'</p>').scrollIntoView({block:'nearest'});
+}
+function run(raw){
+  const c=raw.trim().toLowerCase();if(!c)return;
+  const e=add('',"cmd");e.textContent='> '+c;
+  const dir=({n:'north',s:'south',e:'east',w:'west'})[c]||c.replace(/^go /,'');
+  if(R[room].go[dir]){const to=R[room].go[dir];to==='workshop'?location.hash='project':room==='workshop'?location.hash='':enter(to);return}
+  if(['north','south','east','west'].includes(dir))add('You bump into a wall. It is very well balanced.');
+  else if(c==='look')room==='workshop'?add('One lamp, one diagram, one doc, one build. Exit: <span class="x">SOUTH</span>.'):add(R[room].d);
+  else if(c==='help')add('look · go north/south/east/west · read doc · play build · take cv · map rooms are clickable.');
+  else if(c==='take cv'){add('Taken. <span class="i">CV.pdf</span> (placeholder). Role: ___. Years: 20XX–20XX.');bag.textContent='CV'}
+  else if(c==='read doc')add('<div class="box">"Spending must shrink the world. Feel the price before you read it."<br>— Lantern Tax doc, §4</div>');
+  else if(c==='play build')add('<span class="build">[ PLAYABLE BUILD 16:9 ]</span>');
+  else add('I don\'t know how to "'+c.replace(/[<>&]/g,'')+'". Try HELP.');
+  log.scrollTop=log.scrollHeight;
+  if(room==='workshop')log.lastElementChild.scrollIntoView({block:'center'});
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('in');run(i.value);i.value=''};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
+document.querySelectorAll('#map g').forEach(g=>g.onclick=()=>{const r=g.dataset.r;if(r==='workshop')location.hash='project';else{if(location.hash){history.pushState('',document.title,location.pathname);log.innerHTML=intro}enter(r)}});
+function route(){if(location.hash==='#project')enter('workshop');else if(room==='workshop'){log.innerHTML=intro;enter('foyer')}}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

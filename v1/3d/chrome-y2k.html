@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist Name ✦ Chrome Dimension</title><meta name="description" content="Year-2000 render culture: liquid chrome, candy plastic pills, orbiting project orbs and a chunky media-player project view.">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+div>svg[role=img]{display:block;width:100%;height:100%;overflow:visible}
+polygon{fill:var(--c,#999);stroke:var(--c,#999);stroke-width:.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.x{display:none;fill:none}.sh{fill:rgba(20,16,40,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;color:#123049;background:#DDE8F2 radial-gradient(circle at 15% 20%,#fff 0 8%,transparent 30%),radial-gradient(circle at 85% 70%,#b5ecf8,transparent 40%);background-color:#DDE8F2;overflow-x:hidden}
+h1,h2,h3,.tech{font-family:Michroma,'Arial Black',sans-serif;font-weight:400}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #FF6A13;outline-offset:3px}
+.candy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:1px solid #ffffffcc;border-radius:99px;font:700 15px Figtree,sans-serif;color:#123049;cursor:pointer;
+ background:linear-gradient(#ffffffee 0,#ffffff55 45%,transparent 46%),var(--c,#B6F22E);box-shadow:0 8px 16px -6px var(--c,#B6F22E),inset 0 -5px 9px #00000026}
+.chrome{background:linear-gradient(175deg,#b9cfe6 0 12%,#4f719a 34%,#16324f 50%,#1aa6cc 55%,#e9fbff 66%,#3f638d 82%,#16324f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 5px 6px #27496b66)}
+.land{position:relative;height:max(900px,100vh);max-width:1440px;margin:auto}
+h1{position:absolute;left:36px;top:18px;font-size:clamp(34px,5vw,70px);line-height:1.1;z-index:3}
+.sub{position:absolute;right:36px;top:34px;text-align:right;max-width:290px;z-index:3}
+.orbit{position:absolute;left:50%;top:54%;border:2px solid #35C8E8;border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 0 0 5px #35c8e822;pointer-events:none}
+.core{position:absolute;left:50%;top:54%;width:430px;height:430px;transform:translate(-50%,-50%)}
+.blob{position:absolute;inset:0;border-radius:47% 53% 38% 62%/55% 42% 58% 45%;
+ background:radial-gradient(circle at 30% 24%,#fff 0 6%,transparent 18%),radial-gradient(circle at 70% 82%,#B6F22Ecc,transparent 26%),radial-gradient(circle at 84% 30%,#FF6A13aa,transparent 22%),conic-gradient(from 200deg,#f8fcff,#6f8bab,#e9f4ff,#35C8E8,#fff,#48678a,#cfdff0,#f8fcff);
+ box-shadow:inset -25px -30px 60px #1b3a5c88,inset 20px 18px 40px #fff,0 40px 50px -20px #27496b77;animation:morph 11s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:58% 42% 61% 39%/41% 60% 40% 59%}}
+.core [data-m]{position:absolute;inset:52px}
+.orb{position:absolute;width:176px;height:176px;border-radius:50%;transform:translate(-50%,-50%);z-index:2;transition:scale .2s;
+ background:radial-gradient(ellipse at 50% 9%,#fff 0 12%,#ffffff55 24%,transparent 34%),radial-gradient(circle at 50% 60%,#ffffffee,var(--c) 68%,#1b3a5c);box-shadow:0 18px 24px -10px #27496b88,inset 0 -8px 20px #ffffff88}
+.orb [data-m]{position:absolute;inset:26px}
+.orb span{position:absolute;left:50%;bottom:-18px;translate:-50% 0;white-space:nowrap;background:linear-gradient(#fff,#cddcea);border:1px solid #fff;border-radius:99px;padding:4px 14px;font:11px Michroma,sans-serif;box-shadow:0 4px 8px #27496b55}
+.orb:hover,.orb:focus-visible{scale:1.1}
+.star{position:absolute;width:var(--w,70px);aspect-ratio:1;background:var(--c,#FF6A13);clip-path:polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0 50%,42% 38%)}
+.burst{position:absolute;width:128px;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:12px/1.4 Michroma,sans-serif;background:#FF6A13;clip-path:polygon(50% 0,61% 15%,79% 9%,80% 28%,98% 35%,87% 50%,98% 65%,80% 72%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,20% 72%,2% 65%,13% 50%,2% 35%,20% 28%,21% 9%,39% 15%)}
+.dock{position:absolute;bottom:22px;left:49%;translate:-50% 0;display:flex;gap:12px;z-index:4;background:#ffffff88;border:2px solid #fff;border-radius:99px;padding:8px;white-space:nowrap}
+#project{display:none;max-width:1240px;margin:auto;padding:24px}body.proj #project{display:block}body.proj .land{display:none}
+.win{border-radius:34px 34px 60px 60px;padding:12px 20px 24px;background:linear-gradient(170deg,#fff,#b7cadf 40%,#eaf3fc 60%,#8ea9c8);border:2px solid #fff;box-shadow:0 30px 50px -20px #27496b99,inset 0 0 0 3px #9ab3d0}
+.tbar{display:flex;align-items:center;gap:14px;padding:4px 8px 12px}.tbar h2{flex:1;font-size:18px}
+.scr{position:relative;height:520px;border-radius:24px;background:radial-gradient(ellipse at 50% 80%,#fff,#9fe4f4 45%,#2a86c4);border:6px solid #3b5675;box-shadow:inset 0 6px 24px #0b2a4a66;overflow:hidden}
+.scr [data-m]{position:absolute;inset:40px 30px 30px}
+.scr::after{content:"";position:absolute;inset:0 0 55%;background:linear-gradient(#ffffff55,transparent);pointer-events:none;border-radius:0 0 50% 50%}
+.lcd{position:absolute;left:16px;top:12px;font:12px Michroma,sans-serif;background:#123049;color:#B6F22E;padding:6px 12px;border-radius:8px;z-index:2}
+.wire [data-m] polygon{fill:#0d2b47!important;stroke:#B6F22E!important;stroke-width:1!important}.wire .x{display:inline;stroke:#35C8E8;stroke-width:.6;vector-effect:non-scaling-stroke}.wire .sh{display:none}
+.scr.wire{background:#0d2b47}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-top:18px}
+.ctl input{width:100%;height:36px;accent-color:#FF6A13}
+.switch{display:flex;align-items:center;gap:10px;background:none;border:0;font:12px Michroma,sans-serif;cursor:pointer;min-height:48px}
+.switch i{width:80px;height:40px;border-radius:99px;background:linear-gradient(#6e86a3,#c9d8e8);box-shadow:inset 0 4px 8px #0006;position:relative}
+.switch i::after{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#B6F22E 40%,#5a8a00);transition:left .2s}
+.switch[aria-pressed=true] i::after{left:44px;background:radial-gradient(circle at 35% 30%,#fff,#FF6A13 40%,#9b3500)}
+h3{font-size:clamp(17px,2vw,24px);margin:44px 0 14px;text-shadow:0 2px 0 #fff}
+.brk{position:relative;height:640px}
+.brk .obj{position:absolute;left:24%;right:24%;top:0;bottom:0}
+.brk>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.brk>svg path{stroke:#123049;stroke-width:1.5;fill:none}.brk>svg circle{fill:#FF6A13;stroke:#fff;stroke-width:2}
+.stk{position:absolute;width:172px;padding:8px 14px;background:var(--c);border:4px solid #fff;border-radius:18px;box-shadow:0 8px 12px -5px #27496b99;font-weight:700;rotate:var(--r)}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.maps figure{padding:12px;border-radius:30px;background:linear-gradient(#fff,#c3d5e8);text-align:center;box-shadow:0 14px 20px -12px #27496b99}
+.maps div{aspect-ratio:1;border-radius:20px;margin-bottom:8px;overflow:hidden;padding:6px}
+.foot{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 60px}
+@media(max-width:820px){
+ .land{height:auto;padding:18px 16px 100px}h1,.sub{position:static;text-align:left}h1{font-size:40px}.sub{margin:8px 0}
+ .orbit,.land>.star,.burst{display:none}
+ .core{position:relative;left:auto;top:auto;transform:none;width:300px;height:300px;margin:24px auto 40px}.core [data-m]{inset:36px}
+ .chain{position:relative;display:flex;flex-direction:column;gap:34px}
+ .chain::before{content:"";position:absolute;left:66px;top:0;bottom:0;width:10px;background:linear-gradient(90deg,#8ea9c8,#fff,#8ea9c8);border-radius:9px}
+ .orb{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;height:132px;border-radius:99px;background:radial-gradient(ellipse at 60% 6%,#fff 0 10%,transparent 40%),linear-gradient(90deg,#fff,var(--c) 45%,var(--c))}
+ .orb [data-m]{inset:14px auto 14px 16px;width:108px}
+ .orb span{left:142px;bottom:52px;translate:0 0}
+ .dock{position:fixed;bottom:12px;gap:6px}.dock .candy{padding:8px 16px}
+ #project{padding:10px 10px 40px}.scr{height:360px}.ctl{grid-template-columns:1fr}.tbar h2{font-size:14px}
+ .brk{height:auto}.brk .obj{position:relative;left:0;right:0;height:420px}.brk>svg{display:none}.stk{position:static;display:inline-block;width:auto;margin:5px 3px}
+ .maps{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+</style></head><body>
+<main class="land">
+<h1 class="chrome">ARTIST<br>NAME</h1>
+<p class="sub"><b class="tech">3D / RENDER / TOYS</b><br>Glossy little objects, modelled by hand. Pick an orb and spin it.</p>
+<div class="orbit" style="width:1100px;height:600px"></div><div class="orbit" style="width:720px;height:330px;rotate:24deg;border-color:#FF6A13"></div>
+<i class="star" style="left:31%;top:20%"></i><i class="star" style="right:29%;top:17%;--c:#35C8E8;--w:44px"></i><i class="star" style="left:33%;bottom:13%;--c:#B6F22E;--w:90px"></i><i class="star" style="right:4%;bottom:5%;--c:#fff;--w:120px"></i>
+<div class="burst" style="right:14%;bottom:3%;rotate:12deg">NEW<br>DROPS<br>20XX</div>
+<a class="core" href="#project-bike" aria-label="Featured: Skim Bike"><div class="blob"></div><div data-m="bike" data-yaw="30" data-shadow="0"></div></a>
+<nav class="chain" id="chain" aria-label="Projects"></nav>
+<nav class="dock"><a class="candy" href="#project-bike">Featured</a><a class="candy" style="--c:#35C8E8" href="#project">Player</a><a class="candy" style="--c:#FF6A13" href="mailto:hello@example.com">E-mail</a></nav>
+</main>
+<section id="project">
+<div class="win">
+ <div class="tbar"><a class="candy" style="--c:#35C8E8" href="#">◂ Orbit</a><h2 id="title">ROBOT HEAD</h2><span class="tech">▂▄▆█</span></div>
+ <div class="scr" id="scr"><span class="lcd" id="lcd">ANGLE 030° · TRIS 00,000</span><div data-m="robot" id="turn" data-spin data-yaw="30" data-pitch="18"></div></div>
+ <div class="ctl"><button class="candy" id="play" style="--c:#B6F22E">▶ Spin</button><input id="scrub" type="range" min="-180" max="180" value="30" aria-label="Turntable scrub">
+  <button class="switch" id="sw" aria-pressed="false">FINAL <i></i> WIRE</button></div>
+</div>
+<h3>PEEL-APART BREAKDOWN</h3>
+<div class="brk" id="brk"><svg></svg><div class="obj" data-m="robot" data-ex="1.15" data-yaw="30" data-shadow="0"></div></div>
+<h3>TEXTURE CANDY</h3>
+<div class="maps">
+ <figure><div data-uv="robot" style="background:linear-gradient(135deg,#ffe1b3,#d99b4a)"></div><figcaption><b>Base colour</b></figcaption></figure>
+ <figure><div data-uv="robot" data-map="normal" style="background:linear-gradient(135deg,#8f7dff,#8080ff 55%,#73a0f0)"></div><figcaption><b>Normal</b></figcaption></figure>
+ <figure><div data-uv="robot" data-map="rough" style="background:linear-gradient(135deg,#eee,#555)"></div><figcaption><b>Roughness</b></figcaption></figure>
+ <figure><div style="background:radial-gradient(circle at 34% 40%,#6fe6e0 0 9%,#0000 10%),radial-gradient(circle at 66% 40%,#6fe6e0 0 9%,#0000 10%),#0d2b47"></div><figcaption><b>Glow mask</b></figcaption></figure></div>
+<div class="foot"><a class="candy" style="--c:#35C8E8" href="#">◂ Back to the orbit</a><a class="candy" style="--c:#FF6A13" href="mailto:hello@example.com">hello@example.com</a><span>Role: ___ · Year 20XX · Made for: Game title ___</span></div>
+</section>
+<script>
+/* tiny low-poly renderer: meshes -> flat-shaded SVG polygons. Light: upper left, front. */
+const E=(()=>{
+const TAU=Math.PI*2,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,s)=>a.map(v=>v*s),
+dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+len=a=>Math.hypot(...a),norm=a=>mul(a,1/(len(a)||1)),mid=r=>mul(r.reduce(add,[0,0,0]),1/r.length);
+const face=(v,uv,isl)=>({v,uv,isl});let ISL=0;
+/* rings must advance so that faces point outward */
+function loft(rings,cap0=true,cap1=true){const F=[],n=rings[0].length,id=ISL++;let vv=0;
+ const per=r=>r.map((p,i)=>len(sub(r[(i+1)%n],p)));
+ for(let i=0;i<rings.length-1;i++){const a=rings[i],b=rings[i+1],pa=per(a),pb=per(b),h=Math.max(len(sub(mid(b),mid(a))),len(sub(b[0],a[0])))||.05;
+  const wa=pa.reduce((s,x)=>s+x,0),wb=pb.reduce((s,x)=>s+x,0);let ua=-wa/2,ub=-wb/2;
+  for(let k=0;k<n;k++){const j=(k+1)%n;F.push(face([a[k],b[k],b[j],a[j]],[[ua,vv],[ub,vv+h],[ub+pb[k],vv+h],[ua+pa[k],vv]],id));ua+=pa[k];ub+=pb[k]}vv+=h}
+ for(const[r,on]of[[rings[0],cap0],[rings[rings.length-1].slice().reverse(),cap1]]){if(!on||len(sub(r[0],mid(r)))<.04)continue;
+  const c=mid(r),nn=norm(cross(sub(r[0],c),sub(r[1],c))),u=norm(sub(r[0],c)),w=cross(nn,u);
+  F.push(face(r,r.map(p=>[dot(sub(p,c),u),dot(sub(p,c),w)]),ISL++))}
+ return F}
+const ring=(y,rx,rz,n,cx=0,cz=0,ph=0)=>Array.from({length:n},(_,k)=>{const a=k/n*TAU+ph;return[cx+rx*Math.cos(a),y,cz+rz*Math.sin(a)]});
+const lathe=(prof,n=10,ph=Math.PI/10)=>loft(prof.map(([r,y])=>ring(y,r,r,n,0,0,ph)));
+function tube(path,rad,n=6){return loft(path.map((p,i)=>{const d=norm(sub(path[Math.min(i+1,path.length-1)],path[Math.max(i-1,0)])),
+ ref=Math.abs(d[2])>.9?[1,0,0]:[0,0,1],u=norm(cross(d,ref)),w=cross(u,d),r=Array.isArray(rad)?rad[i]:rad;
+ return Array.from({length:n},(_,k)=>{const a=k/n*TAU+.4;return add(p,add(mul(u,r*Math.cos(a)),mul(w,r*Math.sin(a))))})}))}
+function prism(o,d){let A=0;o.forEach((p,i)=>{const q=o[(i+1)%o.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)o=o.slice().reverse();
+ const h=d/2,f=o.map(p=>[p[0],p[1],h]),b=o.map(p=>[p[0],p[1],-h]),F=[face(f,o,ISL++),face(b.slice().reverse(),o.map(p=>[-p[0],p[1]]).reverse(),ISL++)],id=ISL++;let u=0;
+ o.forEach((p,i)=>{const j=(i+1)%o.length,l=len([o[j][0]-p[0],o[j][1]-p[1],0]);F.push(face([f[i],b[i],b[j],f[j]],[[u,d],[u,0],[u+l,0],[u+l,d]],id));u+=l});return F}
+const box=(w,h,d,x=0,y=0,z=0)=>move(prism([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]],d),x,y,z);
+const map=(F,fn)=>F.map(f=>({...f,v:f.v.map(fn)}));
+const move=(F,x=0,y=0,z=0)=>map(F,p=>[p[0]+x,p[1]+y,p[2]+z]);
+const rot=(F,ax,a)=>{const c=Math.cos(a),s=Math.sin(a);return map(F,([x,y,z])=>ax=='x'?[x,y*c-z*s,y*s+z*c]:ax=='y'?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z])};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hex=c=>'#'+c.map(v=>Math.max(0,Math.min(255,v|0)).toString(16).padStart(2,'0')).join('');
+const LIGHT=norm([-.6,.65,.48]);
+function shade(c,t,glow){let q=Math.round((t+1)/2*7)/7;let b=rgb(c);if(glow)return hex(mix(b,[255,250,225],q*.5));
+ return hex(q<.66?mix(b,[38,28,62],(.66-q)*1.05):mix(b,[255,244,220],(q-.66)*1.15))}
+function view(yaw,pitch){const a=yaw*Math.PI/180,b=pitch*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ return([x,y,z])=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return[X,y*cb-Z*sb,y*sb+Z*cb]}}
+function bounds(M,ex){let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];M.forEach(p=>p.f.forEach(f=>f.v.forEach(v=>v.forEach((c,i)=>{c+=p.ex[i]*ex;lo[i]=Math.min(lo[i],c);hi[i]=Math.max(hi[i],c)}))));return{lo,hi,c:mid([lo,hi])}}
+/* o: yaw,pitch,explode,shadow,pad,spin(keep frame stable while turning) */
+function svg(M,o={}){const ex=o.explode||0,pitch=o.pitch??22,yaw=o.yaw??32,B=bounds(M,ex),C=B.c,V=view(yaw,pitch);
+ let lo=[1e9,1e9],hi=[-1e9,-1e9];for(let y=0;y<360;y+=o.spin?30:360){const W=view(o.spin?y:yaw,pitch);
+  M.forEach(p=>p.f.forEach(f=>f.v.forEach(v=>{const q=W(sub(add(v,mul(p.ex,ex)),C));lo=[Math.min(lo[0],q[0]),Math.min(lo[1],-q[1])];hi=[Math.max(hi[0],q[0]),Math.max(hi[1],-q[1])]})))}
+ const S=100/Math.max(hi[0]-lo[0],hi[1]-lo[1]),list=[];
+ M.forEach((p,pi)=>p.f.forEach((f,fi)=>{const w=f.v.map(v=>V(sub(add(v,mul(p.ex,ex)),C)));
+  let n=[0,0,0];w.forEach((a,i)=>{const b=w[(i+1)%w.length];n=add(n,[(a[1]-b[1])*(a[2]+b[2]),(a[2]-b[2])*(a[0]+b[0]),(a[0]-b[0])*(a[1]+b[1])])});
+  if(len(n)<1e-6)return;n=norm(n);if(n[2]<=.02)return;
+  const z=w.reduce((s,q)=>s+q[2],0)/w.length+(p.bias||0),t=dot(n,LIGHT),P=w.map(q=>[(q[0]*S).toFixed(1),(-q[1]*S).toFixed(1)]);
+  list.push([z,`<polygon data-p="${pi}" points="${P.join(' ')}" style="--c:${shade(p.c,t,p.glow)};--k:${shade('#c4bcb0',t)}"/>`+
+   (P.length>3?`<path class="x" d="${P.slice(2,P.length==4?3:-1).map(q=>'M'+P[0]+'L'+q).join('')}"/>`:'')])}));
+ list.sort((a,b)=>a[0]-b[0]);
+ const pad=o.pad??6,x0=lo[0]*S-pad,y0=lo[1]*S-pad,vw=(hi[0]-lo[0])*S+pad*2,vh=(hi[1]-lo[1])*S+pad*2;let sh='';
+ if(o.shadow!==0){const low=V([0,B.lo[1]-C[1],0]),rx=Math.max(B.hi[0]-B.lo[0],B.hi[2]-B.lo[2])*.55*S;
+  sh=`<ellipse class="sh" cx="${(rx*.14).toFixed(1)}" cy="${(-low[1]*S).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*Math.sin(pitch*Math.PI/180)*.8+1).toFixed(1)}"/>`}
+ return`<svg preserveAspectRatio="xMidY${o.anchor?'Max':'Mid'} meet" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="low-poly ${o.label||'model'}">${sh}${list.map(l=>l[1]).join('')}</svg>`}
+/* unwrap: shelf-pack islands into a 100x100 square */
+function uv(M,o={}){const I={};M.forEach((p,pi)=>p.f.forEach(f=>{(I[f.isl]||(I[f.isl]={pi,c:p.c,f:[]})).f.push(f)}));
+ const L=Object.values(I).map(i=>{const a=i.f.flatMap(f=>f.uv),x=Math.min(...a.map(q=>q[0])),y=Math.min(...a.map(q=>q[1]));return{...i,x,y,w:Math.max(...a.map(q=>q[0]))-x,h:Math.max(...a.map(q=>q[1]))-y}}).sort((a,b)=>b.h-a.h);
+ const pack=s=>{let x=1,y=1,row=0;for(const i of L){const w=i.w*s,h=i.h*s;if(w>98)return 0;if(x+w>99){x=1;y+=row+1;row=0}i.px=x;i.py=y;x+=w+1;row=Math.max(row,h)}return y+row<=99};
+ let a=0,b=200;for(let k=0;k<22;k++){const m=(a+b)/2;pack(m)?a=m:b=m}pack(a);let out='',n=0;
+ L.forEach(i=>i.f.forEach(f=>{const P=f.uv.map(q=>[(i.px+(q[0]-i.x)*a).toFixed(1),(i.py+(i.h-(q[1]-i.y))*a).toFixed(1)]);n++;
+  let c=i.c;if(o.map=='normal'){const h=n*2.4+i.pi;c=hex([128+46*Math.sin(h),128+46*Math.cos(h*1.3),236])}
+  else if(o.map=='rough'){const g=70+((i.pi*53)%150)+(n%3)*9;c=hex([g,g,g])}
+  out+=`<polygon data-p="${i.pi}" points="${P.join(' ')}" style="--c:${c};--k:${c}"/>`}));
+ return`<svg viewBox="0 0 100 100" role="img" aria-label="${o.map||'UV layout'}">${out}</svg>`}
+return{loft,ring,lathe,tube,prism,box,move,rot,svg,uv,shade}})();
+/* placeholder pieces. part(name,colour,faces,explodeOffset,extra) */
+const MODELS=(()=>{const{lathe,loft,ring,tube,prism,box,move,rot}=E,P=(n,c,f,ex=[0,0,0],o={})=>({n,c,f:f.flat?f:f,ex,...o}),J=(...a)=>a.flat(),PI=Math.PI;
+const arc=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const crate=()=>{const rim=(z)=>J(box(2.2,.26,.12,0,.86,z),box(2.2,.26,.12,0,-.86,z),box(.26,1.5,.12,-.94,0,z),box(.26,1.5,.12,.94,0,z));
+ const brace=prism([[-.86,-.73],[-.62,-.73],[.86,.55],[.86,.73],[.62,.73],[-.86,-.55]],.08);
+ const side=F=>rot(F,'y',PI/2);
+ return[P('Core','#b98a52',box(2,2,2),[0,0,0]),P('Front frame','#8a5a34',rim(1.05),[0,0,1],{bias:.25}),P('Front brace','#d1a066',move(brace,0,0,1.04),[0,0,1.6],{bias:.3}),
+ P('Side frame','#8a5a34',side(rim(1.05)),[1,0,0],{bias:.25}),P('Side brace','#d1a066',side(move(brace,0,0,1.04)),[1.6,0,0],{bias:.3}),
+ P('Back frames','#8a5a34',J(rot(rim(1.05),'y',PI),rot(rim(1.05),'y',-PI/2)),[-.7,0,-.7],{bias:.25}),
+ P('Lid','#c99a5c',J(box(2.34,.18,2.34,0,1.09,0),box(2.34,.07,.3,0,1.21,.62),box(2.34,.07,.3,0,1.21,-.62)),[0,1.2,0],{bias:.2}),
+ P('Corner irons','#59616e',J(...[-1,1].flatMap(x=>[-1,1].map(z=>[box(.3,.34,.3,x*1.02,-.95,z*1.02),box(.3,.34,.3,x*1.02,1.06,z*1.02)]).flat())),[0,-.7,0],{bias:.45}),
+ P('Stencil plate','#d2452f',box(.7,.36,.05,0,-.1,1.13),[0,0,2.4],{bias:.6})]};
+const robot=()=>{const oct=(w,h,c)=>[[-w+c,-h],[w-c,-h],[w,-h+c],[w,h-c],[w-c,h],[-w+c,h],[-w,h-c],[-w,-h+c]];
+ const disc=(r,d,x,y,z,n=10)=>move(rot(lathe([[r,-d/2],[r,d/2]],n),'x',PI/2),x,y,z);
+ return[P('Skull','#e8a33a',prism(oct(1.15,.95,.42),1.7),[0,0,0]),
+ P('Top cap','#c77f2a',loft([ring(.95,.95,.8,8,0,0,PI/8),ring(1.2,.6,.5,8,0,0,PI/8)]),[0,1,0]),
+ P('Face plate','#2e3442',move(prism(oct(.9,.55,.25),.14),0,-.02,.9),[0,0,1],{bias:.3}),
+ P('Eyes','#6fe6e0',J(disc(.23,.14,-.4,.05,1.02),disc(.23,.14,.4,.05,1.02)),[0,0,1.9],{glow:1,bias:.5}),
+ P('Mouth grille','#8c93a3',J(...[-2,-1,0,1,2].map(i=>box(.09,.16,.08,i*.18,-.35,1.02))),[0,-.3,1.5],{bias:.5}),
+ P('Ear drums','#59616e',J(rot(disc(.46,.3,0,0,1.27),'y',PI/2),rot(disc(.46,.3,0,0,1.27),'y',-PI/2),rot(disc(.22,.2,0,0,1.48,8),'y',PI/2),rot(disc(.22,.2,0,0,1.48,8),'y',-PI/2)),[0,0,0]),
+ P('Antenna','#59616e',J(tube([[.45,1.15,0],[.55,1.65,0],[.75,1.9,0]],.06,5)),[.6,1.5,0]),
+ P('Beacon','#e4482e',move(lathe([[.05,-.19],[.19,-.08],[.19,.08],[.05,.19]],8),.78,2,0),[1,2,0]),
+ P('Neck rings','#8c93a3',J(lathe([[.55,-1.18],[.55,-.95]],10),lathe([[.45,-1.4],[.45,-1.2]],10),lathe([[.8,-1.66],[.66,-1.42]],10)),[0,-1,0])]};
+const lantern=()=>{const bars=[0,1,2,3,4,5].map(i=>{const a=i/6*PI*2+.25,q=(r,y)=>[r*Math.cos(a),y,r*Math.sin(a)];return tube([q(.72,-.75),q(.96,0),q(.72,.75)],.065,4)}).flat();
+ return[P('Base','#3f5d57',lathe([[.55,-1.6],[.95,-1.42],[.95,-1.2],[.7,-1.05],[.82,-.75]],10),[0,-1,0]),
+ P('Glass','#ffc65a',lathe([[.6,-.75],[.82,-.2],[.82,.2],[.6,.75]],10),[0,0,0],{glow:1}),
+ P('Cage','#2c403d',bars,[1.7,0,0],{bias:.15}),
+ P('Hood','#3f5d57',lathe([[.82,.75],[1.15,.82],[.5,1.3],[.4,1.5],[.52,1.55],[.18,1.78]],10),[0,1,0]),
+ P('Handle','#c79a4b',tube(arc(12,t=>[-.85*Math.cos(t*PI),1.45+1.05*Math.sin(t*PI),0]),.075,5),[0,2,0])]};
+const sword=()=>{const tip=2.9,o=[[-.34,0],[-.27,1.9],[0,tip],[.27,1.9],[.34,0]];
+ const blade=()=>{const F=[],r=[0,0,.13],m=(p,z=0)=>[p[0],p[1],z];const spine=[[0,0,.13],[0,1.9,.11],[0,tip,0]];let id=900;
+  for(const s of[1,-1]){const S=spine.map(p=>[0,p[1],p[2]*s]),L=[m(o[0]),m(o[1]),m(o[2])],R=[m(o[4]),m(o[3]),m(o[2])];
+   for(let i=0;i<2;i++){let a=[L[i],S[i],S[i+1],L[i+1]],b=[S[i],R[i],R[i+1],S[i+1]];if(s<0){a.reverse();b.reverse()}
+    for(const v of[a,b]){const u=v.filter((p,k)=>String(p)!=String(v[(k+1)%4]));F.push({v:u,uv:u.map(p=>[p[0]+(s<0?.9:0),p[1]]),isl:id+(s<0)})}}}return F};
+ const t=F=>rot(F,'z',-.55);
+ return[P('Blade','#b9c6d6',t(blade()),[-.6,.9,0]),P('Fuller inlay','#4bb0a6',t(box(.07,1.3,.3,0,.85,0)),[-.9,1.35,.9],{bias:.3}),
+ P('Cross guard','#c79a4b',t(prism([[-1,.22],[-.72,-.16],[-.2,-.24],[.2,-.24],[.72,-.16],[1,.22],[.62,.08],[0,.14],[-.62,.08]],.36)),[0,0,0],{bias:.1}),
+ P('Gem','#d2452f',t(move(rot(lathe([[.03,-.23],[.17,-.13],[.17,.13],[.03,.23]],6),'x',PI/2),0,-.05,0)),[0,0,1.4],{bias:.5}),
+ P('Grip','#5a3b46',t(lathe([[.15,-1.25],[.18,-.75],[.14,-.22]],8)),[.5,-.75,0]),
+ P('Wraps','#8e5b5b',t(J(...[-1.08,-.86,-.64,-.42].map(y=>lathe([[.19,y],[.2,y+.08]],8)))),[1.2,-.75,.4],{bias:.15}),
+ P('Pommel','#c79a4b',t(lathe([[.1,-1.68],[.3,-1.52],[.3,-1.38],[.14,-1.25]],8)),[1,-1.6,0])]};
+const house=()=>{const dome=[[1.55,.35],[1.62,.55],[1.35,1.15],[.85,1.6],[.12,1.85]];
+ const spot=(a,y,r,s)=>{const F=lathe([[s,0],[s*.7,.09]],7),nx=Math.cos(a),nz=Math.sin(a),tilt=y>1.3?.55:.95;return move(rot(rot(F,'z',-tilt),'y',-a),nx*r,y,nz*r)};
+ return[P('Turf','#6c9a4a',lathe([[1.55,-1.5],[1.75,-1.3],[1.45,-1.14]],11),[0,-1.1,0]),
+ P('Stem house','#ecdcb8',lathe([[1.1,-1.14],[.9,-.45],[.95,.5]],10),[0,0,0]),
+ P('Door','#8a5a34',move(prism([[-.34,-1.14],[.34,-1.14],[.34,-.55],[.17,-.33],[0,-.27],[-.17,-.33],[-.34,-.55]],.2),0,0,.98),[0,0,1.6],{bias:.6}),
+ P('Knob','#f0b43c',box(.09,.09,.08,.18,-.7,1.12),[0,0,2.2],{bias:.8}),
+ P('Window','#ffd166',rot(move(rot(lathe([[.24,0],[.24,.12]],8),'x',PI/2),0,-.15,.86),'y',.95),[1.6,0,1],{glow:1,bias:.45}),
+ P('Gills','#c9a98a',lathe([[.95,.22],[1.55,.36]],12),[0,.7,0]),
+ P('Cap','#d2452f',lathe(dome,12),[0,1.5,0]),
+ P('Spots','#f7edd8',J(spot(1.3,.9,1.45,.27),spot(.35,1.35,1.08,.2),spot(2.35,1.3,1.12,.23),spot(3.6,.9,1.45,.25),spot(5.1,1.2,1.2,.2),spot(1.8,1.72,.5,.17)),[0,2.5,0],{bias:.5}),
+ P('Chimney','#8c93a3',J(box(.36,.75,.36,-.85,1.55,-.2),box(.46,.14,.46,-.85,1.97,-.2)),[-1.2,2,0],{bias:.2})]};
+const teapot=()=>[P('Foot ring','#2f5f8a',lathe([[.7,-1.15],[.82,-.98]],10),[0,-.9,0]),
+ P('Body','#3f7fb0',lathe([[.82,-.98],[1.35,-.55],[1.45,0],[1.15,.55],[.68,.8]],10),[0,0,0]),
+ P('Band','#f0e3c4',lathe([[1.47,-.14],[1.49,.14]],10),[0,0,1.3],{bias:.4}),
+ P('Lid','#2f5f8a',lathe([[.74,.8],[.8,.9],[.55,1.08],[.18,1.18]],10),[0,.9,0]),
+ P('Knob','#c79a4b',lathe([[.1,1.18],[.26,1.34],[.22,1.48],[.06,1.56]],8),[0,1.6,0]),
+ P('Spout','#3f7fb0',tube([[1.2,-.4,0],[1.75,-.15,0],[2.0,.35,0],[2.3,.82,0],[2.55,.9,0]],[.36,.27,.2,.15,.12],7),[1.2,0,0]),
+ P('Handle','#c79a4b',tube(arc(10,t=>{const a=PI/2+t*PI;return[-1.2+.95*Math.cos(a),.02+.65*Math.sin(a),0]}),.15,6),[-1.2,0,0])];
+const boot=()=>{const L=(rows,n=12)=>loft(rows.map(([y,cx,rx,rz])=>ring(y,rx,rz,n,cx,0,PI/12)));
+ return[P('Tread','#3a3444',L([[-1.45,.32,1.18,.62],[-1.2,.32,1.24,.66]]),[0,-1.1,0]),
+ P('Midsole','#e9dcc0',L([[-1.2,.32,1.16,.6],[-1.0,.32,1.12,.59]]),[0,-.55,0]),
+ P('Vamp','#9a5b34',L([[-1,.32,1.1,.57],[-.65,.3,1.08,.56],[-.35,.05,.85,.52],[-.05,-.28,.62,.51]]),[0,0,0]),
+ P('Shaft','#ab6a3c',L([[-.05,-.3,.6,.5],[.5,-.38,.58,.52],[1.1,-.4,.66,.6]]),[0,.8,0]),
+ P('Cuff','#e2c48f',L([[1.1,-.4,.76,.69],[1.52,-.4,.8,.73],[1.62,-.4,.66,.6]]),[0,1.7,0],{bias:.2}),
+ P('Toe cap','#6d3f2a',L([[-.99,1.04,.46,.54],[-.7,1.04,.44,.51],[-.5,.92,.26,.36]],10),[1.3,0,0],{bias:.1}),
+ P('Strap','#4a2f2a',L([[.05,-.33,.66,.57],[.3,-.36,.65,.58]]),[0,.35,1.6],{bias:.25}),
+ P('Buckle','#d9b04c',J(box(.34,.34,.1,-.15,.18,.62),box(.14,.14,.12,-.15,.18,.66)),[0,.35,2.5],{bias:.8})]};
+const bike=()=>{const X=rows=>rot(loft(rows.map(([x,y,h,w])=>ring(x,h,w,8,-y,0,PI/8))),'z',-PI/2).map(f=>({...f,v:f.v.map(([x,y,z])=>[x,-y,z]).reverse(),uv:f.uv.slice().reverse()}));
+ const body=r=>loft(r.map(([x,y,h,w])=>Array.from({length:8},(_,k)=>{const a=k/8*PI*2+PI/8;return[x,y+h*Math.sin(a),-w*Math.cos(a)]}))).map(f=>({...f,v:f.v.slice().reverse(),uv:f.uv.slice().reverse()}));
+ const pod=x=>move(lathe([[.3,-.2],[.72,-.05],[.66,.16],[.34,.26]],10),x,-.72,0);
+ return[P('Chassis','#2b8f86',body([[-1.7,.02,.2,.22],[-1.05,.05,.42,.46],[.3,0,.4,.5],[1.3,.12,.42,.4],[2.15,0,.08,.1]]),[0,0,0]),
+ P('Seat','#2e3442',body([[-1.35,.5,.14,.24],[-.55,.5,.17,.3],[.15,.45,.1,.18]]),[0,1.1,0],{bias:.3}),
+ P('Screen','#8fd8f0',prism([[.95,.42],[1.55,.42],[1.1,1.12],[.92,1.1]],.5),[.5,1.5,0],{glow:1,bias:.25}),
+ P('Handlebars','#59616e',J(tube([[.8,.4,0],[.7,.95,0]],.08,5),tube([[.68,.95,-.75],[.68,.95,.75]],.07,6),box(.14,.14,.24,.68,.95,.72),box(.14,.14,.24,.68,.95,-.72)),[0,2,0],{bias:.3}),
+ P('Thrusters','#c7cdd6',J(...[-.56,.56].map(z=>move(rot(lathe([[.28,-.6],[.33,.2],[.22,.5]],8),'z',-PI/2),-1.35,-.02,z))),[-1.5,0,0],{bias:.15}),
+ P('Exhaust glow','#ff8a3a',J(...[-.56,.56].map(z=>move(rot(lathe([[.1,-.12],[.22,.12]],8),'z',-PI/2),-2.05,-.02,z))),[-2.6,0,0],{glow:1}),
+ P('Hover pods','#59616e',J(pod(-1),pod(1.15)),[0,-1.2,0]),
+ P('Pod light','#7ff0ff',J(move(lathe([[.22,-.98],[.44,-.93]],10),-1,0,0),move(lathe([[.22,-.98],[.44,-.93]],10),1.15,0,0)),[0,-2,0],{glow:1}),
+ P('Fins','#e4482e',J(...[-1,1].map(s=>move(rot(prism([[-1.9,0],[-1.1,0],[-1.75,.95],[-2.15,.95]],.08),'x',s*.5),0,.2,s*.38))),[-.8,1.2,0],{bias:.2}),
+ P('Lamp','#ffd166',box(.14,.2,.34,2.1,.02,0),[1.3,0,0],{glow:1,bias:.3})]};
+return{crate,robot,lantern,sword,house,teapot,boot,bike}})();
+const NAMES={crate:'Supply Crate',robot:'Robot Head',lantern:'Marsh Lantern',sword:'Ferry Sword',house:'Cap House',teapot:'Tide Kettle',boot:'Courier Boot',bike:'Skim Bike'};
+/* <div data-m="crate" data-yaw data-pitch data-ex data-spin data-shadow> or data-uv="crate" data-map */
+const R={cache:{},get(k){return this.cache[k]||(this.cache[k]=MODELS[k]())},
+ draw(el){const d=el.dataset;if(d.uv!==undefined&&d.uv){el.innerHTML=E.uv(this.get(d.uv),{map:d.map});return}
+  el.innerHTML=E.svg(this.get(d.m),{yaw:+(d.yaw??32),pitch:+(d.pitch??22),explode:+(d.ex||0),spin:d.spin!==undefined,anchor:d.anchor!==undefined,shadow:d.shadow===undefined?1:+d.shadow,label:NAMES[d.m]})},
+ all(root=document){root.querySelectorAll('[data-m],[data-uv]').forEach(e=>this.draw(e))},
+ /* highlight a part index everywhere inside scope */
+ hl(scope,i){scope.querySelectorAll('polygon[data-p]').forEach(p=>p.classList.toggle('hl',i!==null&&p.dataset.p==i))},
+ /* drag to turn */
+ turn(pad,el,cb){let x=null;pad.style.touchAction='pan-y';pad.addEventListener('pointerdown',e=>{x=e.clientX;pad.setPointerCapture(e.pointerId)});
+  pad.addEventListener('pointermove',e=>{if(x===null)return;el.dataset.yaw=(+(el.dataset.yaw??32)+(e.clientX-x)*.6)%360;x=e.clientX;this.draw(el);cb&&cb(+el.dataset.yaw)});
+  pad.addEventListener('pointerup',()=>x=null);pad.addEventListener('pointercancel',()=>x=null)}};
+
+const $=s=>document.querySelector(s);
+const orbs=[['robot','#FF6A13',17,39],['house','#B6F22E',34,30],['lantern','#35C8E8',66,28],['teapot','#FF6A13',84,38],['sword','#B6F22E',83,68],['boot','#35C8E8',68,80],['crate','#FF6A13',31,81],['bike','#B6F22E',14,66]];
+$('#chain').innerHTML=orbs.map(([k,c,x,y])=>`<a class="orb" href="#project-${k}" style="--c:${c};left:${x}%;top:${y}%"><div data-m="${k}" data-shadow="0"></div><span>${NAMES[k]}</span></a>`).join('');
+R.all(document.querySelector('.land'));
+let cur='robot';
+function callouts(){const box=$('#brk'),obj=box.querySelector('.obj'),B=box.getBoundingClientRect(),parts=R.get(cur),cols=['#B6F22E','#35C8E8','#FF9a55','#fff'];
+ box.querySelectorAll('.stk').forEach(e=>e.remove());let lines='';
+ const pts=parts.map((p,i)=>{const r=[...obj.querySelectorAll(`polygon[data-p="${i}"]`)].map(e=>e.getBoundingClientRect());if(!r.length)return null;
+  const big=r.reduce((a,b)=>b.width*b.height>a.width*a.height?b:a);return{i,n:p.n,x:big.x+big.width/2-B.x,y:big.y+big.height/2-B.y}}).filter(Boolean).sort((a,b)=>a.x-b.x);
+ const half=Math.ceil(pts.length/2);
+ [pts.slice(0,half),pts.slice(half)].forEach((col,side)=>col.sort((a,b)=>a.y-b.y).forEach((p,j)=>{const y=(j+.5)*B.height/col.length,x=side?B.width-180:8;
+  box.insertAdjacentHTML('beforeend',`<div class="stk" style="--c:${cols[(j+side)%4]};--r:${(j%2?3:-3)}deg;left:${x}px;top:${y-22}px">${p.i+1}. ${p.n}</div>`);
+  lines+=`<path d="M${side?x:x+172} ${y}L${side?x-40:x+212} ${y}L${p.x} ${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="5"/>`}));
+ box.querySelector(':scope>svg').innerHTML=lines}
+function project(k){cur=k;$('#title').textContent=NAMES[k].toUpperCase();document.querySelectorAll('#project [data-m]').forEach(e=>{e.dataset.m=k;R.draw(e)});document.querySelectorAll('#project [data-uv]').forEach(e=>{e.dataset.uv=k;R.draw(e)});callouts()}
+function turnTo(v){const t=$('#turn');t.dataset.yaw=v;R.draw(t);lab(v)}
+function lab(v){v=Math.round(v);$('#scrub').value=((v+540)%360)-180;$('#lcd').textContent='ANGLE '+String((v+360)%360).padStart(3,'0')+'° · TRIS 00,000'}
+$('#scrub').oninput=e=>turnTo(e.target.value);R.turn($('#scr'),$('#turn'),lab);
+$('#sw').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('#scr').classList.toggle('wire',on)};
+let timer;$('#play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#play').textContent='▶ Spin';return}$('#play').textContent='❚❚ Stop';timer=setInterval(()=>turnTo((+$('#turn').dataset.yaw+4)%360),60)};
+function route(){const m=location.hash.match(/^#project(?:-(\w+))?/);document.body.classList.toggle('proj',!!m);if(m){project(MODELS[m[1]]?m[1]:'robot');scrollTo(0,0)}}
+onhashchange=route;onresize=()=>document.body.classList.contains('proj')&&callouts();route();
+</script></body></html>

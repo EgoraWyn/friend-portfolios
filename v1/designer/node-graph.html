@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Name — Everything Is a System</title>
+<meta name="description" content="A game designer portfolio that is one node graph: skills feed projects, projects feed contact.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1FA59A;--ink:#0b0b0b;--or:#FF7A1A;--pk:#FF5C9E;--ye:#FFD93B;--f:'Lexend',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 var(--f);color:var(--ink);background:radial-gradient(circle,#0b0b0b40 2px,transparent 2.5px) 0 0/28px 28px,var(--teal);min-height:100vh}
+a{color:inherit}:focus-visible{outline:5px solid #fff;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 28px;flex-wrap:wrap}
+h1{font-size:34px;font-weight:800;background:#fff;border:4px solid var(--ink);padding:4px 18px;border-radius:40px;box-shadow:6px 6px 0 var(--ink)}
+.legend{display:flex;gap:18px;font:700 13px var(--m);background:#fff;border:3px solid var(--ink);border-radius:30px;padding:8px 18px}
+.legend i{display:inline-block;width:22px;height:7px;margin-right:6px;vertical-align:middle;border:2px solid var(--ink)}
+.board{position:relative;width:1384px;height:900px;margin:0 auto}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.w path{fill:none;stroke-linecap:round;transition:opacity .15s}
+.w .o{stroke:var(--ink);stroke-width:13}.w .c{stroke-width:7}
+.node{position:absolute;background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);transition:opacity .15s,transform .15s;text-decoration:none;display:block;cursor:pointer}
+.node h2{font-size:17px;font-weight:800;padding:7px 14px;border-bottom:4px solid var(--ink);border-radius:13px 13px 0 0;display:flex;justify-content:space-between;gap:8px}
+.node .b{padding:8px 14px 10px}
+.node p{font-size:14px;line-height:1.3}
+.node small{font:700 12px var(--m);display:block;margin-top:5px}
+.port{position:absolute;width:20px;height:20px;border:4px solid var(--ink);border-radius:50%;background:#fff}
+.in{left:-12px}.out{right:-12px}
+.pool h2{background:var(--ye)}.conv h2{background:var(--or)}.src h2,.drain h2{background:var(--pk)}
+.pill{display:flex;gap:4px;margin-top:6px}.pill i{width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;background:var(--ye)}.pill i.e{background:#fff}
+.thumb{display:block;width:100%;height:74px;border:3px solid var(--ink);border-radius:8px;margin-bottom:6px}
+.dim .node{opacity:.28}.dim .node.hot{opacity:1;transform:translate(-2px,-3px)}
+.dim .w{opacity:.1}.dim .w.hot{opacity:1}
+#project{display:none;padding:0 28px 40px;max-width:1440px;margin:0 auto}
+body:has(#project:target) #landing{display:none}#project:target{display:block}
+.crumb{display:flex;gap:12px;align-items:center;margin:4px 0 18px;flex-wrap:wrap;font:700 14px var(--m)}
+.btn{background:#fff;border:4px solid var(--ink);border-radius:30px;padding:8px 18px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);font:800 15px var(--f);min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)}
+.zoom{background:#fff;border:5px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);overflow:hidden}
+.zoom>.top{background:var(--or);border-bottom:5px solid var(--ink);padding:14px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.zoom h2{font-size:34px;font-weight:800}
+.problem{padding:14px 24px;font-size:19px;border-bottom:5px solid var(--ink)}
+.sub{background:radial-gradient(circle,#0b0b0b30 2px,transparent 2.5px) 0 0/22px 22px,#d9f3ef;padding:10px;overflow-x:auto}
+.sub svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:var(--f);font-weight:600}svg .mono{font-family:var(--m);font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px;margin-top:26px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.card h3{font-size:17px;padding:8px 16px;border-bottom:4px solid var(--ink);background:var(--ye)}
+.card .b{padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:2px solid var(--ink);text-align:left}
+td s{color:#666}td b{background:var(--ye);padding:0 5px}
+.build{aspect-ratio:16/9;border:4px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ff5c9e 0 16px,#ff7fb2 16px 32px);margin-bottom:12px}
+.build span{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:4px 12px;font:700 14px var(--m)}
+blockquote{font:500 14px/1.55 var(--m);border-left:8px solid var(--or);padding-left:12px}
+.fail h3{background:var(--pk)}
+@media(max-width:1439px) and (min-width:901px){.board{zoom:.8}}
+@media(max-width:900px){
+header{padding:12px 14px}h1{font-size:24px}.legend{font-size:12px;gap:10px;padding:6px 12px}
+.board{width:auto;height:auto;margin:0;padding:4px 18px 30px 48px;display:flex;flex-direction:column;gap:22px}
+.board:before,.board:after{content:"";position:absolute;top:30px;bottom:60px;width:7px;border:3px solid var(--ink);box-sizing:content-box}
+.board:before{left:8px;background:var(--ye)}.board:after{left:24px;background:var(--or)}
+.wires{display:none}
+.node{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
+.node>.port.in{top:14px!important;left:-14px}
+.node>.port{display:none}.node>.port.in{display:block}
+.node:before{content:"";position:absolute;right:calc(100% + 4px);top:18px;width:30px;height:6px;background:var(--ink);z-index:1}
+.node{z-index:2}
+#project{padding:0 14px 30px}.zoom h2{font-size:26px}.problem{font-size:16px;padding:12px 16px}
+.grid{grid-template-columns:1fr}
+.sub svg{display:none}.sub .m{display:block!important}
+}
+.m{display:none}
+.m li{list-style:none;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:10px 14px;margin:0 0 26px;position:relative;font-weight:600}
+.m li:not(:last-child):after{content:attr(data-w);position:absolute;left:30px;top:calc(100% + 4px);font:700 12px var(--m);border-left:7px solid var(--or);padding:0 0 0 10px;height:22px;line-height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Designer Name</h1>
+  <div class="legend"><span><i style="background:var(--ye)"></i>skill</span><span><i style="background:var(--or)"></i>project</span><span><i style="background:var(--pk)"></i>you</span></div>
+  <a class="btn" href="mailto:hello@example.com">hello@example.com</a>
+</header>
+
+<main id="landing">
+<div class="board" id="board">
+  <svg class="wires" viewBox="0 0 1384 900" aria-hidden="true" id="wires"></svg>
+
+  <div class="node src" id="src" tabindex="0" style="left:20px;top:330px;width:220px">
+    <h2>Designer Name <span>▶</span></h2><div class="b"><p>Game designer. I build the loop first and argue with the numbers after.</p><small>source · 1 designer/s</small></div><span class="port out" style="top:66px"></span></div>
+
+  <div class="node pool" id="sys" tabindex="0" style="left:330px;top:40px;width:210px"><h2>Systems</h2><div class="b"><p>Economies, loops, state machines</p><div class="pill"><i></i><i></i><i></i><i></i><i></i></div><small>pool</small></div><span class="port in" style="top:62px"></span><span class="port out" style="top:62px"></span></div>
+  <div class="node pool" id="lvl" tabindex="0" style="left:330px;top:245px;width:210px"><h2>Level flow</h2><div class="b"><p>Gating, pacing, greybox</p><div class="pill"><i></i><i></i><i></i><i></i><i class="e"></i></div><small>pool</small></div><span class="port in" style="top:62px"></span><span class="port out" style="top:62px"></span></div>
+  <div class="node pool" id="doc" tabindex="0" style="left:330px;top:450px;width:210px"><h2>Design docs</h2><div class="b"><p>One-pagers, specs, flowcharts</p><div class="pill"><i></i><i></i><i></i><i></i><i></i></div><small>pool</small></div><span class="port in" style="top:62px"></span><span class="port out" style="top:62px"></span></div>
+  <div class="node pool" id="pt" tabindex="0" style="left:330px;top:655px;width:210px"><h2>Playtesting</h2><div class="b"><p>Watch, count, shut up</p><div class="pill"><i></i><i></i><i></i><i></i><i class="e"></i></div><small>pool</small></div><span class="port in" style="top:62px"></span><span class="port out" style="top:62px"></span></div>
+
+  <a class="node conv" id="p1" href="#project" style="left:680px;top:20px;width:270px"><h2>Lantern Tax <span>→</span></h2><div class="b">
+    <svg class="thumb" viewBox="0 0 240 74" preserveAspectRatio="xMidYMid slice"><rect width="240" height="74" fill="#14605a"/><circle cx="120" cy="40" r="50" fill="#ffd93b55"/><circle cx="120" cy="40" r="28" fill="#ffd93b"/><path d="M0 74V44l24-14 20 18V74zM176 74V30l20-16 22 18 22-8v50z" fill="#0b0b0b"/><path d="M112 34h16l4 22h-24z" fill="#ff7a1a" stroke="#0b0b0b" stroke-width="3"/></svg>
+    <p>Light is money and health.</p><small>in: systems, docs · out: build 0.14</small></div><span class="port in" style="top:56px"></span><span class="port out" style="top:56px"></span></a>
+  <a class="node conv" id="p2" href="#project" style="left:680px;top:240px;width:270px"><h2>Kettle Siege <span>→</span></h2><div class="b">
+    <svg class="thumb" viewBox="0 0 240 74"><rect width="240" height="74" fill="#ff5c9e"/><path d="M0 58h240v16H0z" fill="#0b0b0b"/><path d="M90 58q-12-38 30-38t30 38z" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><path d="M146 36l30-14-6 20z" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><g fill="#ffd93b" stroke="#0b0b0b" stroke-width="3"><circle cx="34" cy="48" r="10"/><circle cx="60" cy="50" r="8"/><circle cx="208" cy="46" r="12"/></g></svg>
+    <p>Co-op defence, one shared stove.</p><small>in: systems, playtest</small></div><span class="port in" style="top:56px"></span><span class="port out" style="top:56px"></span></a>
+  <a class="node conv" id="p3" href="#project" style="left:680px;top:460px;width:270px"><h2>Moss Circuit <span>→</span></h2><div class="b">
+    <svg class="thumb" viewBox="0 0 240 74"><rect width="240" height="74" fill="#ffd93b"/><g stroke="#0b0b0b" stroke-width="3" fill="#1fa59a"><path d="M14 12h40v40H14z"/><path d="M58 24h40v40H58z"/><path d="M102 8h40v40h-40z" fill="#fff"/><path d="M146 24h40v40h-40z"/><path d="M190 12h36v40h-36z" fill="#fff"/></g><path d="M20 32h58v-4h44V44h44V32h50" fill="none" stroke="#ff7a1a" stroke-width="6"/></svg>
+    <p>Puzzle tiles that grow unwatched.</p><small>in: level flow, playtest</small></div><span class="port in" style="top:56px"></span><span class="port out" style="top:56px"></span></a>
+  <a class="node conv" id="p4" href="#project" style="left:680px;top:680px;width:270px"><h2>Night Ferry <span>→</span></h2><div class="b">
+    <svg class="thumb" viewBox="0 0 240 74"><rect width="240" height="74" fill="#0b0b0b"/><circle cx="196" cy="18" r="11" fill="#fff"/><path d="M0 56q30-10 60 0t60 0 60 0 60 0v18H0z" fill="#1fa59a"/><path d="M56 34h110l-18 24H74z" fill="#ff7a1a"/><path d="M82 18h54v16H82z" fill="#fff"/><g fill="#ffd93b"><path d="M90 23h9v8h-9zM106 23h9v8h-9zM122 23h9v8h-9z"/></g></svg>
+    <p>40 passengers, 3 seats.</p><small>in: docs, level flow</small></div><span class="port in" style="top:56px"></span><span class="port out" style="top:56px"></span></a>
+
+  <div class="node drain" id="end" tabindex="0" style="left:1110px;top:300px;width:250px"><h2>Contact <span>▼</span></h2><div class="b"><p><b>You.</b> Everything above drains here: a CV, 4 builds and a conversation.</p><p style="margin-top:8px"><a class="btn" href="mailto:hello@example.com">Say hello</a></p><small>drain · rate: your reply speed</small></div><span class="port in" style="top:70px"></span></div>
+</div>
+</main>
+
+<section id="project">
+  <div class="crumb"><a class="btn" href="#">← Zoom out</a><span>graph / Lantern Tax / economy</span></div>
+  <div class="zoom">
+    <div class="top"><h2>Lantern Tax</h2><a class="btn" href="#build">▶ Play build 0.14</a></div>
+    <p class="problem"><b>Design problem:</b> players hoarded coins and never risked anything. What if the thing you spend is the thing keeping you alive?</p>
+    <div class="sub">
+      <svg viewBox="0 0 1300 450" role="img" aria-label="Economy subgraph: streets feed goods, trader converts goods to oil, oil drains into movement, sight and tax">
+        <g fill="none" stroke="#0b0b0b" stroke-width="12"><path id="a" d="M230 120C290 120 290 120 350 120"/><path d="M530 120C590 120 590 215 650 215"/><path d="M830 190C900 190 900 70 980 70"/><path d="M830 215C900 215 900 215 980 215"/><path d="M830 240C900 240 900 360 980 360"/><path d="M1060 255C1060 410 720 420 440 390C300 374 140 300 140 180"/></g>
+        <g fill="none" stroke-width="6"><g stroke="#FF7A1A"><path d="M230 120C290 120 290 120 350 120"/><path d="M530 120C590 120 590 215 650 215"/></g><g stroke="#FFD93B"><path d="M830 190C900 190 900 70 980 70"/><path d="M830 215C900 215 900 215 980 215"/><path d="M830 240C900 240 900 360 980 360"/></g><path stroke="#FF5C9E" stroke-dasharray="14 8" d="M1060 255C1060 410 720 420 440 390C300 374 140 300 140 180"/></g>
+        <g stroke="#0b0b0b" stroke-width="4" fill="#fff"><rect x="50" y="60" width="180" height="120" rx="16"/><rect x="350" y="60" width="180" height="120" rx="16"/><rect x="650" y="140" width="180" height="150" rx="16"/><rect x="980" y="30" width="240" height="80" rx="16"/><rect x="980" y="175" width="240" height="80" rx="16"/><rect x="980" y="320" width="240" height="80" rx="16"/></g>
+        <g stroke="#0b0b0b" stroke-width="4"><path fill="#FF5C9E" d="M50 92V76q0-16 16-16h148q16 0 16 16v16z"/><path fill="#FFD93B" d="M350 92V76q0-16 16-16h148q16 0 16 16v16z"/><path fill="#FF7A1A" d="M650 172v-16q0-16 16-16h148q16 0 16 16v16z"/><rect x="668" y="190" width="144" height="56" rx="8" fill="#eee"/><rect x="672" y="194" width="94" height="48" rx="5" fill="#FFD93B" stroke="none"/></g>
+        <g text-anchor="middle" font-size="16"><text x="140" y="82">Streets (source)</text><text x="140" y="125">1–3 goods</text><text x="140" y="150">per search</text><text x="440" y="82">Goods (pool)</text><text x="440" y="125">carry max 6</text><text x="440" y="150">no resale later</text><text x="740" y="162">OIL (pool)</text><text x="740" y="224" font-size="22">10</text><text x="740" y="272" class="mono" font-size="12">sight = 1 + oil/3</text><text x="1100" y="62">Walking</text><text x="1100" y="90" class="mono" font-size="14">−1 / street</text><text x="1100" y="207">Night tax (drain)</text><text x="1100" y="235" class="mono" font-size="14">−(2 + night)</text><text x="1100" y="352">Bribes</text><text x="1100" y="380" class="mono" font-size="14">−3, skip a guard</text></g>
+        <g class="mono" font-size="14" text-anchor="middle"><text x="590" y="105">trade 2:3</text><text x="600" y="432">paying tax unlocks the next district</text></g>
+      </svg>
+      <ul class="m"><li data-w="1–3 goods">Streets (source)</li><li data-w="trade 2:3">Goods · carry max 6</li><li data-w="spend">OIL · your wallet, health and sight</li><li data-w="paid tax unlocks">Walking −1 · Night tax −(2+night) · Bribes −3</li><li>↻ Next district (back to Streets)</li></ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Tuning: before → after</h3><div class="b"><table><tr><th>Value</th><th>Was → now</th><th>Why</th></tr>
+      <tr><td>Start oil</td><td><s>20</s> <b>10</b></td><td>No tension until night 4</td></tr>
+      <tr><td>Trade rate</td><td><s>1:1</s> <b>2:3</b></td><td>Trading wasn't a choice</td></tr>
+      <tr><td>Carry limit</td><td><s>none</s> <b>6</b></td><td>Hoarding came back</td></tr>
+      <tr><td>Tax</td><td><s>flat 4</s> <b>2+night</b></td><td>Late game went slack</td></tr></table></div></div>
+    <div class="card" id="build"><h3>Play build slot</h3><div class="b"><div class="build"><span>BUILD 16:9 · 0.14</span></div><p>Browser, keyboard, about 10 minutes. The debug panel shows every value in the graph.</p></div></div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card"><h3>Design doc §4.2</h3><div class="b"><blockquote>"Spending must shrink the world on screen. The player should feel the price before reading it."</blockquote></div></div>
+      <div class="card fail"><h3>Failed: the oil bank</h3><div class="b"><p>A safe deposit at the lamp house. Testers banked everything and played scared-proof. <b>Cut in build 0.9;</b> bribes replaced it as the thing to save for.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const E=[['src','sys','#FFD93B'],['src','lvl','#FFD93B'],['src','doc','#FFD93B'],['src','pt','#FFD93B'],['sys','p1','#FF7A1A'],['sys','p2','#FF7A1A'],['doc','p1','#FF7A1A'],['pt','p2','#FF7A1A'],['lvl','p3','#FF7A1A'],['pt','p3','#FF7A1A'],['doc','p4','#FF7A1A'],['lvl','p4','#FF7A1A'],['p1','end','#FF5C9E'],['p2','end','#FF5C9E'],['p3','end','#FF5C9E'],['p4','end','#FF5C9E']];
+const board=document.getElementById('board'),svg=document.getElementById('wires');
+function draw(){
+  if(!board.offsetWidth)return;
+  const port=(id,c)=>{const n=document.getElementById(id),p=n.querySelector(':scope>.port.'+c);return[n.offsetLeft+4+p.offsetLeft+10,n.offsetTop+4+p.offsetTop+10]};
+  svg.innerHTML=E.map(([a,b,col])=>{const[x,y]=port(a,'out'),[u,v]=port(b,'in'),k=(u-x)/2,d=`M${x} ${y}C${x+k} ${y} ${u-k} ${v} ${u} ${v}`;
+    return `<g class="w" data-a="${a}" data-b="${b}"><path class="o" d="${d}"/><path class="c" stroke="${col}" d="${d}"/></g>`}).join('');
+}
+function hot(id){
+  board.classList.toggle('dim',!!id);
+  const on=new Set([id]);
+  svg.querySelectorAll('.w').forEach(w=>{const h=w.dataset.a===id||w.dataset.b===id;w.classList.toggle('hot',h);if(h){on.add(w.dataset.a);on.add(w.dataset.b)}});
+  board.querySelectorAll('.node').forEach(n=>n.classList.toggle('hot',on.has(n.id)));
+}
+board.querySelectorAll('.node').forEach(n=>{n.onpointerenter=e=>e.pointerType==='mouse'&&hot(n.id);n.onpointerleave=e=>e.pointerType==='mouse'&&hot();n.onfocus=()=>hot(n.id);n.onblur=()=>hot()});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});addEventListener('resize',draw);document.fonts.ready.then(draw);draw();
+</script>
+</body>
+</html>

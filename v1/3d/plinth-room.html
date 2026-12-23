@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Plinth Room — Artist Name</title><meta name="description" content="A quiet daylight gallery in CSS perspective: models on plinths, an X-ray lens for wireframe, and a vitrine of parts.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+div>svg[role=img]{display:block;width:100%;height:100%;overflow:visible}
+polygon{fill:var(--c,#999);stroke:var(--c,#999);stroke-width:.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.x{display:none;fill:none}.sh{fill:rgba(20,16,40,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 'Hanken Grotesk',system-ui,sans-serif;color:#20242A;background:#DCDDD8}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}:focus-visible{outline:2px solid #6B1F2A;outline-offset:4px}
+.bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;gap:28px;align-items:center;padding:14px 36px}
+.bar b{font-size:17px;font-weight:600;margin-right:auto;background:#DCDDD8;padding:6px 12px}.bar a,.bar button{min-height:44px;display:flex;align-items:center}
+#xb{border:1px solid #20242A;background:#DCDDD8;padding:0 20px;cursor:pointer;touch-action:none}#xb[aria-pressed=true]{background:#20242A;color:#fff}
+body.proj .land,body.proj .pager{display:none}
+.land{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100vh;min-height:720px}
+.room{position:relative;flex:0 0 100vw;scroll-snap-align:start;overflow:hidden;background:#DCDDD8}
+.side{position:absolute;top:0;bottom:0;width:17%;left:0;background:var(--wall,#cfd0ca);clip-path:polygon(0 0,100% 9%,100% 66%,0 100%)}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#0000)}
+.back{position:absolute;left:17%;right:0;top:9vh;bottom:34%;background:var(--back,#DCDDD8)}
+.room .side{top:0}.back{top:9%}
+.ceil{position:absolute;left:0;right:0;top:0;height:9%;background:#c9cac4;clip-path:polygon(0 0,100% 0,100% 100%,17% 100%)}
+.sky{position:absolute;left:36%;width:34%;top:0;height:7%;background:linear-gradient(#fff,#e8f1f6);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.beam{position:absolute;left:38%;width:38%;top:7%;bottom:8%;background:linear-gradient(#ffffff55,#ffffff08);clip-path:polygon(12% 0,70% 0,100% 100%,22% 100%);pointer-events:none}
+.floor{position:absolute;left:0;right:0;top:66%;bottom:0;background:#B4B6B3;clip-path:polygon(17% 0,100% 0,100% 100%,0 100%);overflow:hidden;perspective:500px}
+.floor::before{content:"";position:absolute;left:-50%;right:-50%;top:0;height:260%;transform-origin:50% 0;transform:rotateX(68deg);background:repeating-linear-gradient(90deg,#0000 0 109px,#8f9290 109px 110px)}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(#0002,#0000 30%,#ffffff22)}
+.stand{position:absolute;bottom:var(--b,13%);left:var(--l);width:var(--w);height:calc(var(--ph) + var(--o));z-index:2}
+.plinth{position:absolute;left:0;right:0;bottom:0;height:var(--ph);background:linear-gradient(90deg,#f2f2ee,#e4e5e0)}
+.plinth::before{content:"";position:absolute;left:0;right:-22px;bottom:100%;height:22px;background:#fbfbf8;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.plinth::after{content:"";position:absolute;left:100%;width:22px;top:-22px;bottom:0;background:#c3c5c0;clip-path:polygon(0 22px,100% 0,100% calc(100% - 22px),0 100%)}
+.stand::after{content:"";position:absolute;left:6%;right:-45%;bottom:-16px;height:30px;background:#20242a38;filter:blur(11px);z-index:-1;border-radius:50%}
+.piece{position:absolute;left:-8%;right:-8%;bottom:calc(var(--ph) + 3px);height:var(--o);display:block;z-index:1}
+.piece>div{position:absolute;inset:0}.piece svg{overflow:visible}
+.piece .xr{clip-path:circle(0 at 0 0);background:none}
+.xr polygon{fill:#eef4f4!important;stroke:#17343f!important;stroke-width:.9!important}.xr .x{display:inline;stroke:#17343f;stroke-width:.5;vector-effect:non-scaling-stroke}.xr .sh{display:none}
+.label{position:absolute;white-space:nowrap;left:calc(100% + 38px);bottom:calc(var(--ph) - 30px);background:#f7f7f4;padding:8px 12px;box-shadow:0 2px 5px #0003;font-size:14px;z-index:3}
+.label b{display:block;font-weight:600}
+.title{position:absolute;left:21%;top:15%;max-width:300px;z-index:1;color:var(--tx,#20242A)}.title h1,.title h2{font-weight:300;font-size:34px;line-height:1.15;margin-bottom:10px}
+#lens{position:fixed;width:190px;height:190px;border:1.5px solid #20242A;border-radius:50%;translate:-50% -50%;pointer-events:none;z-index:15;box-shadow:0 8px 20px #0003,inset 0 0 0 4px #ffffff55;display:none;touch-action:none}
+body.xray #lens{display:block}body.proj #lens{display:none}
+.pager{position:fixed;z-index:12;bottom:16px;right:28px;display:flex;gap:6px}.pager button{min-width:44px;height:44px;border:1px solid #20242A;background:#DCDDD8;cursor:pointer}.pager button[aria-current=true]{background:#20242A;color:#fff}
+#project{display:none}body.proj #project{display:block}
+.solo{position:relative;height:max(100vh,760px);overflow:hidden}
+.solo .stand{--o:520px;--ph:120px;--w:380px;--l:30%;--b:9%}
+.solo .floor{top:74%}.solo .back{bottom:26%}.solo .side{clip-path:polygon(0 0,100% 9%,100% 74%,0 100%)}
+.text{position:absolute;right:6%;top:18%;width:300px;background:#f7f7f4;padding:30px 28px;box-shadow:0 3px 10px #0002;z-index:4}
+.text h2{font-weight:300;font-size:34px;line-height:1.15}.text dl{display:grid;grid-template-columns:70px 1fr;gap:4px;margin:18px 0}.text dt{color:#5a5f66}
+.text input{width:100%;height:44px;accent-color:#6B1F2A}
+.solo .piece .w{clip-path:inset(0 0 0 var(--s,56%))}.solo .piece .f{clip-path:inset(0 calc(100% - var(--s,56%)) 0 0)}
+.solo .piece::after{content:"";position:absolute;top:0;bottom:0;left:var(--s,56%);width:1px;background:#20242A}
+.hall{max-width:1180px;margin:0 auto;padding:90px 32px}
+.hall h3{font-weight:300;font-size:26px;margin-bottom:24px}
+.vitrine{display:flex;overflow-x:auto;gap:0;padding:30px 10px 0;border:1px solid #9a9d99;background:linear-gradient(115deg,#ffffff88,#ffffff22 30%,#ffffff66 45%,#ffffff11);box-shadow:inset 0 0 40px #fff}
+.vitrine figure{flex:1 0 128px;text-align:center}.vitrine figure div{height:140px;padding:6px}.vitrine figcaption{border-top:14px solid #f2f2ee;background:#c9cbc6;padding:8px 4px;min-height:66px}
+.vitrine b{display:block;font-weight:600}
+.frames{display:flex;gap:44px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.frame{width:230px}.frame div{width:230px;height:230px;border:8px solid #20242A;outline:1px solid #888;padding:18px;background:#f7f7f4;box-shadow:0 14px 18px -8px #0005}.frame div svg{background:var(--bg)}
+.frame:nth-child(2){width:280px}.frame:nth-child(2) div{width:280px;height:280px}.frame p{margin-top:12px}
+.ex{height:600px;overflow:hidden;max-width:700px;margin:auto}
+@media(max-width:820px){
+ .bar{padding:8px 14px;gap:14px;background:#DCDDD8ee}
+ .land{display:block;height:auto;overflow:visible}.room{display:contents}.room>.side,.room>.back,.room>.floor,.room>.ceil,.room>.sky,.room>.beam{display:none}
+ .title{position:static;padding:84px 24px 20px;max-width:none}.room+.room .title{padding-top:36px;background:var(--back,#DCDDD8)}
+ .stand{position:relative;display:block;left:auto;bottom:auto;width:200px;margin:0 auto;--o:330px!important;--ph:var(--mph,150px)!important;height:600px;scroll-snap-align:start}
+ .stand{height:calc(var(--o) + var(--ph) + 120px)}.plinth,.piece{margin-bottom:96px}.stand::after{bottom:80px}.piece{left:-25%;right:-25%}
+ .label{left:0;right:0;width:auto;bottom:12px;text-align:center}
+ .cell{background:linear-gradient(#DCDDD8 0 calc(100% - 190px),#B4B6B3 0);border-bottom:1px solid #999;padding-top:20px}
+ .pager{display:none}#lens{width:150px;height:150px}
+ .solo{height:auto;display:flex;flex-direction:column}.solo>.side,.solo>.ceil,.solo>.sky,.solo>.beam,.solo>.floor{display:none}.solo>.back{display:none}
+ .solo .stand{--o:380px!important;--ph:100px!important;width:220px;margin:80px auto 0;height:480px}.solo .plinth,.solo .piece{margin-bottom:0}.solo .stand::after{bottom:-14px}
+ .solo .title a{color:#20242A}.bar b{font-size:14px;padding:4px 0}.text{position:static;width:auto;margin:30px 16px}.hall{padding:40px 16px}.ex{height:420px}
+}
+</style></head><body class="xray">
+<header class="bar"><b>The Plinth Room — Artist Name</b><button id="xb" aria-pressed="true">X-ray lens: on</button><a href="mailto:hello@example.com">Enquiries</a></header>
+<main class="land" id="land"></main><div id="lens" aria-hidden="true"></div>
+<nav class="pager" aria-label="Rooms"></nav>
+<section id="project">
+<div class="solo" style="--wall:#cfd0ca;--back:#20493C">
+ <div class="ceil"></div><div class="sky"></div><div class="side"></div><div class="back"></div><div class="floor"></div><div class="beam"></div>
+ <div class="title" style="--tx:#f2f2ee;top:14%"><a href="#">← Back to the rooms</a></div>
+ <div class="stand"><div class="plinth"></div><div class="piece" id="solo"><div class="f"></div><div class="w xr"></div></div></div>
+ <div class="text"><h2 id="title">Tide Kettle</h2><p>A study in soft facets: ten sides, one light, no bevel it does not need.</p>
+ <dl><dt>Project</dt><dd>Game title ___</dd><dt>Role</dt><dd>Role: ___</dd><dt>Year</dt><dd>20XX</dd><dt>Tris</dt><dd>00,000</dd></dl>
+ <label for="s">Painted ↔ wireframe</label><input id="s" type="range" value="56"></div>
+</div>
+<div class="hall"><h3>In the vitrine</h3><div class="vitrine" id="vit"></div></div>
+<div class="hall"><h3>Taken apart</h3><div class="ex" id="ex"></div></div>
+<div class="hall"><h3>Surface samples</h3><div class="frames">
+ <div class="frame"><div class="U" style="--bg:linear-gradient(135deg,#d9d2bf,#a9a08a)"></div><p>I. Base colour</p></div>
+ <div class="frame"><div class="U" data-map="normal" style="--bg:linear-gradient(135deg,#8f7dff,#8080ff 55%,#73a0f0)"></div><p>II. Normal</p></div>
+ <div class="frame"><div class="U" data-map="rough" style="--bg:linear-gradient(135deg,#e8e8e8,#4a4a4a)"></div><p>III. Roughness</p></div></div>
+ <p style="margin-top:56px;text-align:center"><a href="#">Back to the rooms</a> · <a href="mailto:hello@example.com">hello@example.com</a></p></div>
+</section>
+<script>
+/* tiny low-poly renderer: meshes -> flat-shaded SVG polygons. Light: upper left, front. */
+const E=(()=>{
+const TAU=Math.PI*2,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,s)=>a.map(v=>v*s),
+dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+len=a=>Math.hypot(...a),norm=a=>mul(a,1/(len(a)||1)),mid=r=>mul(r.reduce(add,[0,0,0]),1/r.length);
+const face=(v,uv,isl)=>({v,uv,isl});let ISL=0;
+/* rings must advance so that faces point outward */
+function loft(rings,cap0=true,cap1=true){const F=[],n=rings[0].length,id=ISL++;let vv=0;
+ const per=r=>r.map((p,i)=>len(sub(r[(i+1)%n],p)));
+ for(let i=0;i<rings.length-1;i++){const a=rings[i],b=rings[i+1],pa=per(a),pb=per(b),h=Math.max(len(sub(mid(b),mid(a))),len(sub(b[0],a[0])))||.05;
+  const wa=pa.reduce((s,x)=>s+x,0),wb=pb.reduce((s,x)=>s+x,0);let ua=-wa/2,ub=-wb/2;
+  for(let k=0;k<n;k++){const j=(k+1)%n;F.push(face([a[k],b[k],b[j],a[j]],[[ua,vv],[ub,vv+h],[ub+pb[k],vv+h],[ua+pa[k],vv]],id));ua+=pa[k];ub+=pb[k]}vv+=h}
+ for(const[r,on]of[[rings[0],cap0],[rings[rings.length-1].slice().reverse(),cap1]]){if(!on||len(sub(r[0],mid(r)))<.04)continue;
+  const c=mid(r),nn=norm(cross(sub(r[0],c),sub(r[1],c))),u=norm(sub(r[0],c)),w=cross(nn,u);
+  F.push(face(r,r.map(p=>[dot(sub(p,c),u),dot(sub(p,c),w)]),ISL++))}
+ return F}
+const ring=(y,rx,rz,n,cx=0,cz=0,ph=0)=>Array.from({length:n},(_,k)=>{const a=k/n*TAU+ph;return[cx+rx*Math.cos(a),y,cz+rz*Math.sin(a)]});
+const lathe=(prof,n=10,ph=Math.PI/10)=>loft(prof.map(([r,y])=>ring(y,r,r,n,0,0,ph)));
+function tube(path,rad,n=6){return loft(path.map((p,i)=>{const d=norm(sub(path[Math.min(i+1,path.length-1)],path[Math.max(i-1,0)])),
+ ref=Math.abs(d[2])>.9?[1,0,0]:[0,0,1],u=norm(cross(d,ref)),w=cross(u,d),r=Array.isArray(rad)?rad[i]:rad;
+ return Array.from({length:n},(_,k)=>{const a=k/n*TAU+.4;return add(p,add(mul(u,r*Math.cos(a)),mul(w,r*Math.sin(a))))})}))}
+function prism(o,d){let A=0;o.forEach((p,i)=>{const q=o[(i+1)%o.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)o=o.slice().reverse();
+ const h=d/2,f=o.map(p=>[p[0],p[1],h]),b=o.map(p=>[p[0],p[1],-h]),F=[face(f,o,ISL++),face(b.slice().reverse(),o.map(p=>[-p[0],p[1]]).reverse(),ISL++)],id=ISL++;let u=0;
+ o.forEach((p,i)=>{const j=(i+1)%o.length,l=len([o[j][0]-p[0],o[j][1]-p[1],0]);F.push(face([f[i],b[i],b[j],f[j]],[[u,d],[u,0],[u+l,0],[u+l,d]],id));u+=l});return F}
+const box=(w,h,d,x=0,y=0,z=0)=>move(prism([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]],d),x,y,z);
+const map=(F,fn)=>F.map(f=>({...f,v:f.v.map(fn)}));
+const move=(F,x=0,y=0,z=0)=>map(F,p=>[p[0]+x,p[1]+y,p[2]+z]);
+const rot=(F,ax,a)=>{const c=Math.cos(a),s=Math.sin(a);return map(F,([x,y,z])=>ax=='x'?[x,y*c-z*s,y*s+z*c]:ax=='y'?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z])};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hex=c=>'#'+c.map(v=>Math.max(0,Math.min(255,v|0)).toString(16).padStart(2,'0')).join('');
+const LIGHT=norm([-.6,.65,.48]);
+function shade(c,t,glow){let q=Math.round((t+1)/2*7)/7;let b=rgb(c);if(glow)return hex(mix(b,[255,250,225],q*.5));
+ return hex(q<.66?mix(b,[38,28,62],(.66-q)*1.05):mix(b,[255,244,220],(q-.66)*1.15))}
+function view(yaw,pitch){const a=yaw*Math.PI/180,b=pitch*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ return([x,y,z])=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return[X,y*cb-Z*sb,y*sb+Z*cb]}}
+function bounds(M,ex){let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];M.forEach(p=>p.f.forEach(f=>f.v.forEach(v=>v.forEach((c,i)=>{c+=p.ex[i]*ex;lo[i]=Math.min(lo[i],c);hi[i]=Math.max(hi[i],c)}))));return{lo,hi,c:mid([lo,hi])}}
+/* o: yaw,pitch,explode,shadow,pad,spin(keep frame stable while turning) */
+function svg(M,o={}){const ex=o.explode||0,pitch=o.pitch??22,yaw=o.yaw??32,B=bounds(M,ex),C=B.c,V=view(yaw,pitch);
+ let lo=[1e9,1e9],hi=[-1e9,-1e9];for(let y=0;y<360;y+=o.spin?30:360){const W=view(o.spin?y:yaw,pitch);
+  M.forEach(p=>p.f.forEach(f=>f.v.forEach(v=>{const q=W(sub(add(v,mul(p.ex,ex)),C));lo=[Math.min(lo[0],q[0]),Math.min(lo[1],-q[1])];hi=[Math.max(hi[0],q[0]),Math.max(hi[1],-q[1])]})))}
+ const S=100/Math.max(hi[0]-lo[0],hi[1]-lo[1]),list=[];
+ M.forEach((p,pi)=>p.f.forEach((f,fi)=>{const w=f.v.map(v=>V(sub(add(v,mul(p.ex,ex)),C)));
+  let n=[0,0,0];w.forEach((a,i)=>{const b=w[(i+1)%w.length];n=add(n,[(a[1]-b[1])*(a[2]+b[2]),(a[2]-b[2])*(a[0]+b[0]),(a[0]-b[0])*(a[1]+b[1])])});
+  if(len(n)<1e-6)return;n=norm(n);if(n[2]<=.02)return;
+  const z=w.reduce((s,q)=>s+q[2],0)/w.length+(p.bias||0),t=dot(n,LIGHT),P=w.map(q=>[(q[0]*S).toFixed(1),(-q[1]*S).toFixed(1)]);
+  list.push([z,`<polygon data-p="${pi}" points="${P.join(' ')}" style="--c:${shade(p.c,t,p.glow)};--k:${shade('#c4bcb0',t)}"/>`+
+   (P.length>3?`<path class="x" d="${P.slice(2,P.length==4?3:-1).map(q=>'M'+P[0]+'L'+q).join('')}"/>`:'')])}));
+ list.sort((a,b)=>a[0]-b[0]);
+ const pad=o.pad??6,x0=lo[0]*S-pad,y0=lo[1]*S-pad,vw=(hi[0]-lo[0])*S+pad*2,vh=(hi[1]-lo[1])*S+pad*2;let sh='';
+ if(o.shadow!==0){const low=V([0,B.lo[1]-C[1],0]),rx=Math.max(B.hi[0]-B.lo[0],B.hi[2]-B.lo[2])*.55*S;
+  sh=`<ellipse class="sh" cx="${(rx*.14).toFixed(1)}" cy="${(-low[1]*S).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*Math.sin(pitch*Math.PI/180)*.8+1).toFixed(1)}"/>`}
+ return`<svg preserveAspectRatio="xMidY${o.anchor?'Max':'Mid'} meet" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="low-poly ${o.label||'model'}">${sh}${list.map(l=>l[1]).join('')}</svg>`}
+/* unwrap: shelf-pack islands into a 100x100 square */
+function uv(M,o={}){const I={};M.forEach((p,pi)=>p.f.forEach(f=>{(I[f.isl]||(I[f.isl]={pi,c:p.c,f:[]})).f.push(f)}));
+ const L=Object.values(I).map(i=>{const a=i.f.flatMap(f=>f.uv),x=Math.min(...a.map(q=>q[0])),y=Math.min(...a.map(q=>q[1]));return{...i,x,y,w:Math.max(...a.map(q=>q[0]))-x,h:Math.max(...a.map(q=>q[1]))-y}}).sort((a,b)=>b.h-a.h);
+ const pack=s=>{let x=1,y=1,row=0;for(const i of L){const w=i.w*s,h=i.h*s;if(w>98)return 0;if(x+w>99){x=1;y+=row+1;row=0}i.px=x;i.py=y;x+=w+1;row=Math.max(row,h)}return y+row<=99};
+ let a=0,b=200;for(let k=0;k<22;k++){const m=(a+b)/2;pack(m)?a=m:b=m}pack(a);let out='',n=0;
+ L.forEach(i=>i.f.forEach(f=>{const P=f.uv.map(q=>[(i.px+(q[0]-i.x)*a).toFixed(1),(i.py+(i.h-(q[1]-i.y))*a).toFixed(1)]);n++;
+  let c=i.c;if(o.map=='normal'){const h=n*2.4+i.pi;c=hex([128+46*Math.sin(h),128+46*Math.cos(h*1.3),236])}
+  else if(o.map=='rough'){const g=70+((i.pi*53)%150)+(n%3)*9;c=hex([g,g,g])}
+  out+=`<polygon data-p="${i.pi}" points="${P.join(' ')}" style="--c:${c};--k:${c}"/>`}));
+ return`<svg viewBox="0 0 100 100" role="img" aria-label="${o.map||'UV layout'}">${out}</svg>`}
+return{loft,ring,lathe,tube,prism,box,move,rot,svg,uv,shade}})();
+/* placeholder pieces. part(name,colour,faces,explodeOffset,extra) */
+const MODELS=(()=>{const{lathe,loft,ring,tube,prism,box,move,rot}=E,P=(n,c,f,ex=[0,0,0],o={})=>({n,c,f:f.flat?f:f,ex,...o}),J=(...a)=>a.flat(),PI=Math.PI;
+const arc=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const crate=()=>{const rim=(z)=>J(box(2.2,.26,.12,0,.86,z),box(2.2,.26,.12,0,-.86,z),box(.26,1.5,.12,-.94,0,z),box(.26,1.5,.12,.94,0,z));
+ const brace=prism([[-.86,-.73],[-.62,-.73],[.86,.55],[.86,.73],[.62,.73],[-.86,-.55]],.08);
+ const side=F=>rot(F,'y',PI/2);
+ return[P('Core','#b98a52',box(2,2,2),[0,0,0]),P('Front frame','#8a5a34',rim(1.05),[0,0,1],{bias:.25}),P('Front brace','#d1a066',move(brace,0,0,1.04),[0,0,1.6],{bias:.3}),
+ P('Side frame','#8a5a34',side(rim(1.05)),[1,0,0],{bias:.25}),P('Side brace','#d1a066',side(move(brace,0,0,1.04)),[1.6,0,0],{bias:.3}),
+ P('Back frames','#8a5a34',J(rot(rim(1.05),'y',PI),rot(rim(1.05),'y',-PI/2)),[-.7,0,-.7],{bias:.25}),
+ P('Lid','#c99a5c',J(box(2.34,.18,2.34,0,1.09,0),box(2.34,.07,.3,0,1.21,.62),box(2.34,.07,.3,0,1.21,-.62)),[0,1.2,0],{bias:.2}),
+ P('Corner irons','#59616e',J(...[-1,1].flatMap(x=>[-1,1].map(z=>[box(.3,.34,.3,x*1.02,-.95,z*1.02),box(.3,.34,.3,x*1.02,1.06,z*1.02)]).flat())),[0,-.7,0],{bias:.45}),
+ P('Stencil plate','#d2452f',box(.7,.36,.05,0,-.1,1.13),[0,0,2.4],{bias:.6})]};
+const robot=()=>{const oct=(w,h,c)=>[[-w+c,-h],[w-c,-h],[w,-h+c],[w,h-c],[w-c,h],[-w+c,h],[-w,h-c],[-w,-h+c]];
+ const disc=(r,d,x,y,z,n=10)=>move(rot(lathe([[r,-d/2],[r,d/2]],n),'x',PI/2),x,y,z);
+ return[P('Skull','#e8a33a',prism(oct(1.15,.95,.42),1.7),[0,0,0]),
+ P('Top cap','#c77f2a',loft([ring(.95,.95,.8,8,0,0,PI/8),ring(1.2,.6,.5,8,0,0,PI/8)]),[0,1,0]),
+ P('Face plate','#2e3442',move(prism(oct(.9,.55,.25),.14),0,-.02,.9),[0,0,1],{bias:.3}),
+ P('Eyes','#6fe6e0',J(disc(.23,.14,-.4,.05,1.02),disc(.23,.14,.4,.05,1.02)),[0,0,1.9],{glow:1,bias:.5}),
+ P('Mouth grille','#8c93a3',J(...[-2,-1,0,1,2].map(i=>box(.09,.16,.08,i*.18,-.35,1.02))),[0,-.3,1.5],{bias:.5}),
+ P('Ear drums','#59616e',J(rot(disc(.46,.3,0,0,1.27),'y',PI/2),rot(disc(.46,.3,0,0,1.27),'y',-PI/2),rot(disc(.22,.2,0,0,1.48,8),'y',PI/2),rot(disc(.22,.2,0,0,1.48,8),'y',-PI/2)),[0,0,0]),
+ P('Antenna','#59616e',J(tube([[.45,1.15,0],[.55,1.65,0],[.75,1.9,0]],.06,5)),[.6,1.5,0]),
+ P('Beacon','#e4482e',move(lathe([[.05,-.19],[.19,-.08],[.19,.08],[.05,.19]],8),.78,2,0),[1,2,0]),
+ P('Neck rings','#8c93a3',J(lathe([[.55,-1.18],[.55,-.95]],10),lathe([[.45,-1.4],[.45,-1.2]],10),lathe([[.8,-1.66],[.66,-1.42]],10)),[0,-1,0])]};
+const lantern=()=>{const bars=[0,1,2,3,4,5].map(i=>{const a=i/6*PI*2+.25,q=(r,y)=>[r*Math.cos(a),y,r*Math.sin(a)];return tube([q(.72,-.75),q(.96,0),q(.72,.75)],.065,4)}).flat();
+ return[P('Base','#3f5d57',lathe([[.55,-1.6],[.95,-1.42],[.95,-1.2],[.7,-1.05],[.82,-.75]],10),[0,-1,0]),
+ P('Glass','#ffc65a',lathe([[.6,-.75],[.82,-.2],[.82,.2],[.6,.75]],10),[0,0,0],{glow:1}),
+ P('Cage','#2c403d',bars,[1.7,0,0],{bias:.15}),
+ P('Hood','#3f5d57',lathe([[.82,.75],[1.15,.82],[.5,1.3],[.4,1.5],[.52,1.55],[.18,1.78]],10),[0,1,0]),
+ P('Handle','#c79a4b',tube(arc(12,t=>[-.85*Math.cos(t*PI),1.45+1.05*Math.sin(t*PI),0]),.075,5),[0,2,0])]};
+const sword=()=>{const tip=2.9,o=[[-.34,0],[-.27,1.9],[0,tip],[.27,1.9],[.34,0]];
+ const blade=()=>{const F=[],r=[0,0,.13],m=(p,z=0)=>[p[0],p[1],z];const spine=[[0,0,.13],[0,1.9,.11],[0,tip,0]];let id=900;
+  for(const s of[1,-1]){const S=spine.map(p=>[0,p[1],p[2]*s]),L=[m(o[0]),m(o[1]),m(o[2])],R=[m(o[4]),m(o[3]),m(o[2])];
+   for(let i=0;i<2;i++){let a=[L[i],S[i],S[i+1],L[i+1]],b=[S[i],R[i],R[i+1],S[i+1]];if(s<0){a.reverse();b.reverse()}
+    for(const v of[a,b]){const u=v.filter((p,k)=>String(p)!=String(v[(k+1)%4]));F.push({v:u,uv:u.map(p=>[p[0]+(s<0?.9:0),p[1]]),isl:id+(s<0)})}}}return F};
+ const t=F=>rot(F,'z',-.55);
+ return[P('Blade','#b9c6d6',t(blade()),[-.6,.9,0]),P('Fuller inlay','#4bb0a6',t(box(.07,1.3,.3,0,.85,0)),[-.9,1.35,.9],{bias:.3}),
+ P('Cross guard','#c79a4b',t(prism([[-1,.22],[-.72,-.16],[-.2,-.24],[.2,-.24],[.72,-.16],[1,.22],[.62,.08],[0,.14],[-.62,.08]],.36)),[0,0,0],{bias:.1}),
+ P('Gem','#d2452f',t(move(rot(lathe([[.03,-.23],[.17,-.13],[.17,.13],[.03,.23]],6),'x',PI/2),0,-.05,0)),[0,0,1.4],{bias:.5}),
+ P('Grip','#5a3b46',t(lathe([[.15,-1.25],[.18,-.75],[.14,-.22]],8)),[.5,-.75,0]),
+ P('Wraps','#8e5b5b',t(J(...[-1.08,-.86,-.64,-.42].map(y=>lathe([[.19,y],[.2,y+.08]],8)))),[1.2,-.75,.4],{bias:.15}),
+ P('Pommel','#c79a4b',t(lathe([[.1,-1.68],[.3,-1.52],[.3,-1.38],[.14,-1.25]],8)),[1,-1.6,0])]};
+const house=()=>{const dome=[[1.55,.35],[1.62,.55],[1.35,1.15],[.85,1.6],[.12,1.85]];
+ const spot=(a,y,r,s)=>{const F=lathe([[s,0],[s*.7,.09]],7),nx=Math.cos(a),nz=Math.sin(a),tilt=y>1.3?.55:.95;return move(rot(rot(F,'z',-tilt),'y',-a),nx*r,y,nz*r)};
+ return[P('Turf','#6c9a4a',lathe([[1.55,-1.5],[1.75,-1.3],[1.45,-1.14]],11),[0,-1.1,0]),
+ P('Stem house','#ecdcb8',lathe([[1.1,-1.14],[.9,-.45],[.95,.5]],10),[0,0,0]),
+ P('Door','#8a5a34',move(prism([[-.34,-1.14],[.34,-1.14],[.34,-.55],[.17,-.33],[0,-.27],[-.17,-.33],[-.34,-.55]],.2),0,0,.98),[0,0,1.6],{bias:.6}),
+ P('Knob','#f0b43c',box(.09,.09,.08,.18,-.7,1.12),[0,0,2.2],{bias:.8}),
+ P('Window','#ffd166',rot(move(rot(lathe([[.24,0],[.24,.12]],8),'x',PI/2),0,-.15,.86),'y',.95),[1.6,0,1],{glow:1,bias:.45}),
+ P('Gills','#c9a98a',lathe([[.95,.22],[1.55,.36]],12),[0,.7,0]),
+ P('Cap','#d2452f',lathe(dome,12),[0,1.5,0]),
+ P('Spots','#f7edd8',J(spot(1.3,.9,1.45,.27),spot(.35,1.35,1.08,.2),spot(2.35,1.3,1.12,.23),spot(3.6,.9,1.45,.25),spot(5.1,1.2,1.2,.2),spot(1.8,1.72,.5,.17)),[0,2.5,0],{bias:.5}),
+ P('Chimney','#8c93a3',J(box(.36,.75,.36,-.85,1.55,-.2),box(.46,.14,.46,-.85,1.97,-.2)),[-1.2,2,0],{bias:.2})]};
+const teapot=()=>[P('Foot ring','#2f5f8a',lathe([[.7,-1.15],[.82,-.98]],10),[0,-.9,0]),
+ P('Body','#3f7fb0',lathe([[.82,-.98],[1.35,-.55],[1.45,0],[1.15,.55],[.68,.8]],10),[0,0,0]),
+ P('Band','#f0e3c4',lathe([[1.47,-.14],[1.49,.14]],10),[0,0,1.3],{bias:.4}),
+ P('Lid','#2f5f8a',lathe([[.74,.8],[.8,.9],[.55,1.08],[.18,1.18]],10),[0,.9,0]),
+ P('Knob','#c79a4b',lathe([[.1,1.18],[.26,1.34],[.22,1.48],[.06,1.56]],8),[0,1.6,0]),
+ P('Spout','#3f7fb0',tube([[1.2,-.4,0],[1.75,-.15,0],[2.0,.35,0],[2.3,.82,0],[2.55,.9,0]],[.36,.27,.2,.15,.12],7),[1.2,0,0]),
+ P('Handle','#c79a4b',tube(arc(10,t=>{const a=PI/2+t*PI;return[-1.2+.95*Math.cos(a),.02+.65*Math.sin(a),0]}),.15,6),[-1.2,0,0])];
+const boot=()=>{const L=(rows,n=12)=>loft(rows.map(([y,cx,rx,rz])=>ring(y,rx,rz,n,cx,0,PI/12)));
+ return[P('Tread','#3a3444',L([[-1.45,.32,1.18,.62],[-1.2,.32,1.24,.66]]),[0,-1.1,0]),
+ P('Midsole','#e9dcc0',L([[-1.2,.32,1.16,.6],[-1.0,.32,1.12,.59]]),[0,-.55,0]),
+ P('Vamp','#9a5b34',L([[-1,.32,1.1,.57],[-.65,.3,1.08,.56],[-.35,.05,.85,.52],[-.05,-.28,.62,.51]]),[0,0,0]),
+ P('Shaft','#ab6a3c',L([[-.05,-.3,.6,.5],[.5,-.38,.58,.52],[1.1,-.4,.66,.6]]),[0,.8,0]),
+ P('Cuff','#e2c48f',L([[1.1,-.4,.76,.69],[1.52,-.4,.8,.73],[1.62,-.4,.66,.6]]),[0,1.7,0],{bias:.2}),
+ P('Toe cap','#6d3f2a',L([[-.99,1.04,.46,.54],[-.7,1.04,.44,.51],[-.5,.92,.26,.36]],10),[1.3,0,0],{bias:.1}),
+ P('Strap','#4a2f2a',L([[.05,-.33,.66,.57],[.3,-.36,.65,.58]]),[0,.35,1.6],{bias:.25}),
+ P('Buckle','#d9b04c',J(box(.34,.34,.1,-.15,.18,.62),box(.14,.14,.12,-.15,.18,.66)),[0,.35,2.5],{bias:.8})]};
+const bike=()=>{const X=rows=>rot(loft(rows.map(([x,y,h,w])=>ring(x,h,w,8,-y,0,PI/8))),'z',-PI/2).map(f=>({...f,v:f.v.map(([x,y,z])=>[x,-y,z]).reverse(),uv:f.uv.slice().reverse()}));
+ const body=r=>loft(r.map(([x,y,h,w])=>Array.from({length:8},(_,k)=>{const a=k/8*PI*2+PI/8;return[x,y+h*Math.sin(a),-w*Math.cos(a)]}))).map(f=>({...f,v:f.v.slice().reverse(),uv:f.uv.slice().reverse()}));
+ const pod=x=>move(lathe([[.3,-.2],[.72,-.05],[.66,.16],[.34,.26]],10),x,-.72,0);
+ return[P('Chassis','#2b8f86',body([[-1.7,.02,.2,.22],[-1.05,.05,.42,.46],[.3,0,.4,.5],[1.3,.12,.42,.4],[2.15,0,.08,.1]]),[0,0,0]),
+ P('Seat','#2e3442',body([[-1.35,.5,.14,.24],[-.55,.5,.17,.3],[.15,.45,.1,.18]]),[0,1.1,0],{bias:.3}),
+ P('Screen','#8fd8f0',prism([[.95,.42],[1.55,.42],[1.1,1.12],[.92,1.1]],.5),[.5,1.5,0],{glow:1,bias:.25}),
+ P('Handlebars','#59616e',J(tube([[.8,.4,0],[.7,.95,0]],.08,5),tube([[.68,.95,-.75],[.68,.95,.75]],.07,6),box(.14,.14,.24,.68,.95,.72),box(.14,.14,.24,.68,.95,-.72)),[0,2,0],{bias:.3}),
+ P('Thrusters','#c7cdd6',J(...[-.56,.56].map(z=>move(rot(lathe([[.28,-.6],[.33,.2],[.22,.5]],8),'z',-PI/2),-1.35,-.02,z))),[-1.5,0,0],{bias:.15}),
+ P('Exhaust glow','#ff8a3a',J(...[-.56,.56].map(z=>move(rot(lathe([[.1,-.12],[.22,.12]],8),'z',-PI/2),-2.05,-.02,z))),[-2.6,0,0],{glow:1}),
+ P('Hover pods','#59616e',J(pod(-1),pod(1.15)),[0,-1.2,0]),
+ P('Pod light','#7ff0ff',J(move(lathe([[.22,-.98],[.44,-.93]],10),-1,0,0),move(lathe([[.22,-.98],[.44,-.93]],10),1.15,0,0)),[0,-2,0],{glow:1}),
+ P('Fins','#e4482e',J(...[-1,1].map(s=>move(rot(prism([[-1.9,0],[-1.1,0],[-1.75,.95],[-2.15,.95]],.08),'x',s*.5),0,.2,s*.38))),[-.8,1.2,0],{bias:.2}),
+ P('Lamp','#ffd166',box(.14,.2,.34,2.1,.02,0),[1.3,0,0],{glow:1,bias:.3})]};
+return{crate,robot,lantern,sword,house,teapot,boot,bike}})();
+const NAMES={crate:'Supply Crate',robot:'Robot Head',lantern:'Marsh Lantern',sword:'Ferry Sword',house:'Cap House',teapot:'Tide Kettle',boot:'Courier Boot',bike:'Skim Bike'};
+/* <div data-m="crate" data-yaw data-pitch data-ex data-spin data-shadow> or data-uv="crate" data-map */
+const R={cache:{},get(k){return this.cache[k]||(this.cache[k]=MODELS[k]())},
+ draw(el){const d=el.dataset;if(d.uv!==undefined&&d.uv){el.innerHTML=E.uv(this.get(d.uv),{map:d.map});return}
+  el.innerHTML=E.svg(this.get(d.m),{yaw:+(d.yaw??32),pitch:+(d.pitch??22),explode:+(d.ex||0),spin:d.spin!==undefined,anchor:d.anchor!==undefined,shadow:d.shadow===undefined?1:+d.shadow,label:NAMES[d.m]})},
+ all(root=document){root.querySelectorAll('[data-m],[data-uv]').forEach(e=>this.draw(e))},
+ /* highlight a part index everywhere inside scope */
+ hl(scope,i){scope.querySelectorAll('polygon[data-p]').forEach(p=>p.classList.toggle('hl',i!==null&&p.dataset.p==i))},
+ /* drag to turn */
+ turn(pad,el,cb){let x=null;pad.style.touchAction='pan-y';pad.addEventListener('pointerdown',e=>{x=e.clientX;pad.setPointerCapture(e.pointerId)});
+  pad.addEventListener('pointermove',e=>{if(x===null)return;el.dataset.yaw=(+(el.dataset.yaw??32)+(e.clientX-x)*.6)%360;x=e.clientX;this.draw(el);cb&&cb(+el.dataset.yaw)});
+  pad.addEventListener('pointerup',()=>x=null);pad.addEventListener('pointercancel',()=>x=null)}};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* key,left%,plinth width,plinth h,object h,label year */
+const rooms=[{wall:'#6B1F2A',back:'#DCDDD8',h:'Room 1<br>Vessels &amp; light',p:'Walk right. Hold the lens over a piece to see its bones.',s:[['lantern',24,120,230,250],['teapot',47,210,110,230],['boot',76,130,170,230]]},
+{wall:'#cfd0ca',back:'#20493C',tx:'#f2f2ee',h:'Room 2<br>Things that live somewhere',p:'Houses, heads and other inhabited shapes.',s:[['house',26,230,80,330],['robot',55,140,220,230],['crate',76,160,130,200]]},
+{wall:'#20493C',back:'#DCDDD8',h:'Room 3<br>Things that move',p:'Or look as though they are about to.',s:[['bike',27,330,90,250],['sword',68,100,190,320]]}];
+$('#land').innerHTML=rooms.map((r,n)=>`<section class="room" id="room${n}" style="--wall:${r.wall};--back:${r.back};--tx:${r.tx||'#20242A'}"><div class="ceil"></div><div class="sky"></div><div class="side"></div><div class="back"></div><div class="floor"></div><div class="beam"></div>
+<div class="title">${n?'<h2>':'<h1>'}${r.h}${n?'</h2>':'</h1>'}<p>${r.p}</p></div>${r.s.map(([k,l,w,ph,o],i)=>`<div class="cell"><div class="stand" style="--l:${l}%;--w:${w}px;--ph:${ph}px;--o:${o}px;--mph:${90+ph/3}px"><div class="plinth"></div><a class="piece" href="#project-${k}" aria-label="${NAMES[k]}"><div data-m="${k}" data-yaw="${i%2?-28:30}" data-pitch="16" data-shadow="1" data-anchor></div><div class="xr" data-m="${k}" data-yaw="${i%2?-28:30}" data-pitch="16" data-shadow="0" data-anchor></div></a><div class="label"><b>${NAMES[k]}</b>20XX · Tris: 00,000</div></div></div>`).join('')}</section>`).join('');
+R.all($('#land'));
+$('.pager').innerHTML=rooms.map((r,i)=>`<button aria-current="${!i}" aria-label="Room ${i+1}">${i+1}</button>`).join('');
+const land=$('#land');$$('.pager button').forEach((b,i)=>b.onclick=()=>land.scrollTo({left:i*land.clientWidth,behavior:'smooth'}));
+let lx=0,ly=0;
+function lens(x,y){lx=x;ly=y;const L=$('#lens'),r=L.offsetWidth/2||95;L.style.left=x+'px';L.style.top=y+'px';
+ $$('#land .xr').forEach(e=>{const b=e.getBoundingClientRect();e.style.clipPath=document.body.classList.contains('xray')?`circle(${r}px at ${x-b.x}px ${y-b.y}px)`:'circle(0)'})}
+function home(){const e=$('#land .xr'),b=e.getBoundingClientRect();lens(b.x+b.width*.62,b.y+b.height*.5)}
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!e.target.closest('.bar,.pager'))lens(e.clientX,e.clientY)});
+/* touch: drag from on/near the lens moves it */
+let drag=false;addEventListener('touchstart',e=>{const t=e.touches[0];drag=document.body.classList.contains('xray')&&Math.hypot(t.clientX-lx,t.clientY-ly)<100},{passive:true});
+addEventListener('touchmove',e=>{if(drag){e.preventDefault();lens(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+$('#xb').onclick=()=>{const on=document.body.classList.toggle('xray');$('#xb').setAttribute('aria-pressed',on);$('#xb').textContent='X-ray lens: '+(on?'on':'off');on&&innerWidth<821?lens(innerWidth/2,innerHeight*.55):lens(lx,ly)};
+addEventListener('scroll',()=>lens(lx,ly));land.addEventListener('scroll',()=>{lens(lx,ly);const i=Math.round(land.scrollLeft/land.clientWidth);$$('.pager button').forEach((b,j)=>b.setAttribute('aria-current',i==j))});
+function project(k){const M=R.get(k);$('#title').textContent=NAMES[k];
+ const o={m:k,yaw:30,pitch:16,anchor:''};const [f,w]=$('#solo').children;Object.assign(f.dataset,o);Object.assign(w.dataset,o,{shadow:0});R.draw(f);R.draw(w);
+ $('#vit').innerHTML=M.map((p,i)=>`<figure><div>${E.svg([{...p,ex:[0,0,0]}],{yaw:30,pitch:22,shadow:0})}</div><figcaption><b>${String(i+1).padStart(2,'0')}</b>${p.n}</figcaption></figure>`).join('');
+ $('#ex').innerHTML=E.svg(M,{explode:1,yaw:30,pitch:20,shadow:0});$$('.U').forEach(e=>{e.dataset.uv=k;R.draw(e)})}
+$('#s').oninput=e=>$('#solo').style.setProperty('--s',e.target.value+'%');
+function route(){const m=location.hash.match(/^#project(?:-(\w+))?/);document.body.classList.toggle('proj',!!m);if(m){project(MODELS[m[1]]?m[1]:'teapot');scrollTo(0,0)}else home()}
+onhashchange=route;onresize=()=>{location.hash||home()};route();
+</script></body></html>

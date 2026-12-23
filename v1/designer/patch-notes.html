@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Name — Patch Notes</title>
+<meta name="description" content="A brutalist game designer portfolio written as a changelog: projects are releases, design changes are tagged entries.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:18px/1.4 'Times New Roman',Georgia,serif}
+a{color:#0000EE}a:visited{color:#551A8B}:focus-visible{outline:4px solid #FF2A00;outline-offset:2px}
+.v,h1,h2,h3,.tag{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-weight:400}
+header{display:grid;grid-template-columns:2.6fr 1fr 1.3fr;border-bottom:6px solid #000}
+header>*{padding:10px 16px;border-right:2px solid #000}header>*:last-child{border:0}
+h1{font-size:34px;line-height:1}
+.filter{display:flex;flex-wrap:wrap;border-bottom:2px solid #000;align-items:stretch}
+.filter span{padding:10px 16px;font-style:italic}
+.filter button{font:15px 'Archivo Black','Arial Black',sans-serif;background:#fff;border:0;border-left:2px solid #000;padding:0 22px;min-height:46px;cursor:pointer}
+.filter button[aria-pressed=true]{background:#000;color:#fff}
+.rel{display:grid;grid-template-columns:1fr;border-bottom:6px solid #000}
+.v{font-size:21.4vw;line-height:.8;letter-spacing:-.04em;white-space:nowrap;padding:14px 8px 6px;background:#fff;display:block;text-decoration:none;color:#000!important}
+a.v:hover{color:#FF2A00!important}
+.rel.hot .v{background:#FF2A00;color:#000!important}
+.meta{display:grid;grid-template-columns:2fr 1fr;border-top:2px solid #000}
+.meta>*{padding:8px 16px}.meta>*+*{border-left:2px solid #000}
+h2{font-size:32px;line-height:1.05}
+table{width:100%;border-collapse:collapse;border-top:2px solid #000}
+td{border:1px solid #000;padding:8px 12px;vertical-align:top}
+td:first-child{width:140px;border-left:0}td:nth-child(3){width:31%}td:last-child{border-right:0}
+.tag{display:inline-block;font-size:14px;border:2px solid #000;padding:1px 6px}
+.ADDED .tag{background:#000;color:#fff}.NERFED .tag{background:#FF2A00;border-color:#FF2A00}.REMOVED .tag{text-decoration:line-through}
+s{text-decoration-thickness:3px;text-decoration-color:#FF2A00;color:#555}
+.num{font:22px 'Archivo Black','Arial Black',sans-serif;white-space:nowrap}
+footer{display:grid;grid-template-columns:1fr 2fr}
+footer>*{padding:22px 16px}footer>*+*{border-left:2px solid #000}
+footer a{font-size:30px;overflow-wrap:anywhere}
+#project{display:none}
+body:has(#project:target) #landing{display:none}#project:target{display:block}
+.back{display:block;padding:11px 16px;border-bottom:2px solid #000}
+.cols{display:grid;grid-template-columns:1.7fr 1fr;border-bottom:6px solid #000}
+.cols>div{padding:16px;min-width:0}.cols>div+div{border-left:2px solid #000}
+h3{font-size:24px;margin:0 0 8px}
+pre{font:15px/1.5 'Courier New',monospace;border:2px solid #000;white-space:pre-wrap}
+pre span{display:block;padding:0 10px}
+.del{background:#FF2A00;text-decoration:line-through}.add{font-weight:bold;border-left:10px solid #000}
+.chart{width:100%;height:auto;display:block;border:2px solid #000}
+.chart text{font:15px 'Times New Roman',serif}
+.build{border:6px solid #000;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(0deg,#fff 0 11px,#000 11px 12px)}
+.build b{background:#fff;border:3px solid #000;padding:8px 14px}
+.build + p{margin:8px 0 22px}
+@media(max-width:760px){
+header{grid-template-columns:1fr}header>*{border-right:0;border-bottom:2px solid #000}header>*:last-child{border:0}
+h1{font-size:30px}
+.filter span{width:100%;padding:6px 12px}.filter button{flex:1;padding:0 6px;font-size:12px;border-top:2px solid #000}
+.v{position:sticky;top:0;z-index:2;font-size:22vw;border-bottom:4px solid #000;padding-top:10px}
+.meta{grid-template-columns:1fr}.meta>*+*{border-left:0;border-top:1px solid #000}
+table,tbody,tr,td{display:block;width:100%!important}
+tr{border-bottom:2px solid #000;display:grid;grid-template-columns:auto 1fr;padding:8px 12px;gap:4px 12px}
+td{border:0;padding:0}td:nth-child(n+2){grid-column:1/-1}td:first-child{width:auto!important}
+.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:2px solid #000}
+footer{grid-template-columns:1fr}footer>*+*{border-left:0;border-top:2px solid #000}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>DESIGNER NAME<br>PATCH NOTES</h1>
+  <p>Game designer. Every project is a release. Every mistake has a line.</p>
+  <p><a href="mailto:hello@example.com">hello@example.com</a><br><a href="#cv">CV (plain text)</a> · <a href="#project">latest release</a></p>
+</header>
+
+<main id="landing">
+<div class="filter" role="group" aria-label="Filter entries by tag">
+  <span>Show only:</span>
+  <button aria-pressed="true" data-f="">EVERYTHING</button><button aria-pressed="false" data-f="ADDED">ADDED</button><button aria-pressed="false" data-f="CHANGED">CHANGED</button><button aria-pressed="false" data-f="NERFED">NERFED</button><button aria-pressed="false" data-f="REMOVED">REMOVED</button>
+</div>
+
+<section class="rel hot">
+  <a class="v" href="#project">v4.0.0</a>
+  <div class="meta"><div><h2><a href="#project">Lantern Tax</a></h2><p>Roguelite. Lamp oil is money, health and sight. Latest build 0.14, Year 20XX.</p></div><div>Role: ___<br>Team: ___<br><a href="#project">Full notes, chart and build →</a></div></div>
+  <table><tbody>
+    <tr class="ADDED"><td><span class="tag">ADDED</span></td><td>Night tax that rises with each night survived.</td><td class="num">2 + night</td><td>A flat tax went slack after night 4.</td></tr>
+    <tr class="NERFED"><td><span class="tag">NERFED</span></td><td>Starting oil.</td><td class="num"><s>20</s> → 10</td><td>Nobody felt poor until the run was half over.</td></tr>
+    <tr class="REMOVED"><td><span class="tag">REMOVED</span></td><td><s>The oil bank.</s></td><td class="num"><s>safe</s> → gone</td><td>Everyone banked everything and played safe.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="rel">
+  <a class="v" href="#project">v3.2.1</a>
+  <div class="meta"><div><h2><a href="#project">Kettle Siege</a></h2><p>2-player co-op defence around one stove.</p></div><div>Role: ___<br>Year 20XX</div></div>
+  <table><tbody>
+    <tr class="CHANGED"><td><span class="tag">CHANGED</span></td><td>Jump height, so players can cross the counter.</td><td class="num"><s>2.4</s> → 3.1</td><td>9 of 12 testers tried the jump and fell short.</td></tr>
+    <tr class="ADDED"><td><span class="tag">ADDED</span></td><td>Scald state: a greedy stove locks for 4s.</td><td class="num">4.0 s</td><td>Boiling had no downside.</td></tr>
+    <tr class="NERFED"><td><span class="tag">NERFED</span></td><td>Steam blast radius.</td><td class="num"><s>5</s> → 3</td><td>One player could solo the lane.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="rel">
+  <a class="v" href="#project">v2.0.0</a>
+  <div class="meta"><div><h2><a href="#project">Moss Circuit</a></h2><p>Puzzle tiles that grow where you aren't looking.</p></div><div>Role: ___<br>Year 20XX</div></div>
+  <table><tbody>
+    <tr class="REMOVED"><td><span class="tag">REMOVED</span></td><td><s>Text tutorial, 9 pages.</s></td><td class="num"><s>9</s> → 0</td><td>Skipped by everyone. Room 1 teaches it now.</td></tr>
+    <tr class="CHANGED"><td><span class="tag">CHANGED</span></td><td>Moss growth tick.</td><td class="num"><s>1 s</s> → per move</td><td>Real-time growth punished thinking.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="rel">
+  <a class="v" href="#project">v1.0.0</a>
+  <div class="meta"><div><h2><a href="#project">Night Ferry</a></h2><p>Paper narrative game. 40 passengers, 3 seats.</p></div><div>Role: ___<br>Year 20XX</div></div>
+  <table><tbody>
+    <tr class="ADDED"><td><span class="tag">ADDED</span></td><td>First design doc anyone else could follow.</td><td class="num">6 pages</td><td>The 60-page one was never opened.</td></tr>
+    <tr class="NERFED"><td><span class="tag">NERFED</span></td><td>Passenger backstory length.</td><td class="num"><s>300</s> → 40 words</td><td>Players guessed, which was better.</td></tr>
+  </tbody></table>
+</section>
+</main>
+
+<main id="project">
+  <a class="back" href="#">← All releases</a>
+  <section class="rel hot" style="border-bottom:6px solid #000"><span class="v">v4.0.0</span>
+    <div class="meta"><div><h2>Lantern Tax — full release notes</h2><p><strong>Design problem:</strong> players hoarded currency and never took a risk. The fix is one resource for spending, surviving and seeing.</p></div><div>Role: ___<br>Build 0.14<br>Year 20XX</div></div>
+  </section>
+  <div class="cols">
+    <div>
+      <h3>THE LOOP</h3>
+      <svg class="chart" viewBox="0 0 700 190" role="img" aria-label="Loop: leave lamp house, search, trade goods for oil, pay tax, repeat">
+        <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z"/></marker></defs>
+        <g fill="#fff" stroke="#000" stroke-width="3"><path d="M15 40h130v55H15zM195 40h130v55H195zM375 40h130v55H375zM555 40h130v55H555z"/></g><path d="M555 40h130v55H555z" fill="#FF2A00" stroke="#000" stroke-width="3"/>
+        <g stroke="#000" stroke-width="3" fill="none" marker-end="url(#m)"><path d="M145 67h47"/><path d="M325 67h47"/><path d="M505 67h47"/><path d="M620 95v60H80V98"/></g>
+        <g text-anchor="middle"><text x="80" y="64">LEAVE</text><text x="80" y="84">−1 oil / street</text><text x="260" y="64">SEARCH</text><text x="260" y="84">+1–3 goods</text><text x="440" y="64">TRADE</text><text x="440" y="84">2 goods → 3 oil</text><text x="620" y="64">PAY TAX</text><text x="620" y="84">−(2 + night)</text><text x="350" y="177">survive → night + 1 · oil 0 → one dark turn → run ends</text></g>
+      </svg>
+      <h3 style="margin-top:22px">BALANCE CURVE: OIL AT END OF EACH NIGHT</h3>
+      <svg class="chart" viewBox="0 0 700 320" role="img" aria-label="Before: oil climbs from 20 to 46. After: oil stays between 2 and 10.">
+        <g stroke="#000" stroke-width="1" opacity=".25"><path d="M60 40h610M60 92h610M60 144h610M60 196h610M60 248h610"/></g><path d="M60 20v228h620" fill="none" stroke="#000" stroke-width="3"/>
+        <path d="M70 144L170 138 270 118 370 100 470 74 570 52 660 9" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="9 7"/>
+        <path d="M70 196L170 208 270 190 370 220 470 204 570 232 660 210" fill="none" stroke="#FF2A00" stroke-width="7"/>
+        <g text-anchor="end"><text x="52" y="45">40</text><text x="52" y="97">30</text><text x="52" y="149">20</text><text x="52" y="201">10</text><text x="52" y="253">0</text></g>
+        <g text-anchor="middle"><text x="70" y="270">start</text><text x="170" y="270">night 1</text><text x="270" y="270">2</text><text x="370" y="270">3</text><text x="470" y="270">4</text><text x="570" y="270">5</text><text x="660" y="270">6</text></g>
+        <text x="90" y="30">before (0.8): runaway, no decisions after night 3</text><text x="90" y="305">after (0.14, red): always poor, never stuck. Placeholder data.</text>
+      </svg>
+    </div>
+    <div>
+      <h3>PLAY BUILD</h3>
+      <div class="build"><b>PLAYABLE BUILD 16:9<br>v0.14</b></div>
+      <p><a href="#project">Download</a> · <a href="#project">Play in browser</a> · 10 minutes, keyboard.</p>
+      <h3>DESIGN DOC §4, DIFF</h3>
+      <pre><span>## 4. Economy</span><span class="del">- Coins buy items. Oil is health.</span><span class="add">+ Oil is coins, health and sight.</span><span class="del">- start_oil = 20</span><span class="add">+ start_oil = 10</span><span class="del">- tax = 4</span><span class="add">+ tax = 2 + night</span><span class="del">- bank: store oil at Lamp House</span><span class="add">+ bribe: 3 oil skips a guard</span><span>  Rule: no second currency, ever.</span></pre>
+      <h3 style="margin-top:22px">WHAT FAILED</h3>
+      <p><strong>The oil bank.</strong> It was meant to create planning. It created a queue at the Lamp House. Removed in 0.9; bribes give a reason to save that is still a gamble.</p>
+    </div>
+  </div>
+  <h3 style="padding:14px 16px 0">PLAYTEST NOTES PER BUILD</h3>
+  <table><tbody>
+    <tr class="ADDED"><td><span class="tag">BUILD 0.3</span></td><td>Index cards and a bag of beads. 4 testers.</td><td class="num">beads</td><td>Counting beads made cost feel physical. Kept that feeling as the goal.</td></tr>
+    <tr class="NERFED"><td><span class="tag">BUILD 0.8</span></td><td>Bank and coins both present. 11 testers.</td><td class="num"><s>2</s> → 1 currency</td><td>"Why would I ever spend this?"</td></tr>
+    <tr class="CHANGED"><td><span class="tag">BUILD 0.11</span></td><td>Death at zero oil replaced.</td><td class="num"><s>0</s> → 1 dark turn</td><td>Testers thought the game had crashed.</td></tr>
+    <tr class="ADDED"><td><span class="tag">BUILD 0.14</span></td><td>Sight radius tied to oil.</td><td class="num">1 + oil/3</td><td>First time people said "I can't afford that" unprompted.</td></tr>
+  </tbody></table>
+</main>
+
+<footer id="cv">
+  <div><h3>CV.TXT</h3>Role: ___<br>Studio or school: ___<br>Years: 20XX–20XX</div>
+  <div><h3>NEXT PATCH: YOUR BRIEF</h3><a href="mailto:hello@example.com">hello@example.com</a></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  const f=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#landing tr').forEach(r=>r.hidden=!!f&&r.className!==f);
+  document.querySelectorAll('#landing .rel').forEach(s=>s.hidden=!s.querySelector('tr:not([hidden])'));
+});
+document.head.insertAdjacentHTML('beforeend','<style>[hidden]{display:none!important}</style>');
+addEventListener('hashchange',()=>{if(location.hash==='#project')scrollTo(0,0)});
+</script>
+</body>
+</html>

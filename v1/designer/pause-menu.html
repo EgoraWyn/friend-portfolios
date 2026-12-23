@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Name — Paused</title>
+<meta name="description" content="A game designer portfolio as a warm, chunky pause menu: quest log, skill tree, inventory of design docs and a process map.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#7CCBF2;--cream:#FFF4D9;--or:#FF9A3C;--berry:#C4356B;--ink:#3B1F2B;--d:'Lilita One','Arial Rounded MT Bold',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px/1.45 'Nunito',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--sky)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:5px solid #fff;outline-offset:2px;box-shadow:0 0 0 9px var(--berry)}
+.bg{position:fixed;inset:0;width:100%;height:100%;filter:blur(5px);z-index:-1}
+.wrap{max-width:1300px;margin:0 auto;padding:26px 30px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:6px}
+h1{font:400 92px/.9 var(--d);color:var(--cream);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform:rotate(-3deg);text-shadow:0 8px 0 var(--ink)}
+.who{background:var(--cream);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:8px 18px;transform:skew(-8deg);font-weight:900}
+.who a{display:block;min-height:24px}
+.tabs{display:flex;gap:10px;margin:22px 0 0 24px;position:relative;z-index:2}
+.tabs button{font:400 27px var(--d);background:var(--cream);border:4px solid var(--ink);border-bottom:0;padding:12px 34px 14px;transform:skew(-10deg);border-radius:10px 10px 0 0;min-height:56px}
+.tabs button span{display:inline-block;transform:skew(10deg)}
+.tabs button[aria-selected=true]{background:var(--or);padding-bottom:22px;margin-bottom:-6px;margin-top:-8px}
+.panel{background:var(--cream);border:5px solid var(--ink);border-radius:18px;box-shadow:0 14px 0 var(--ink);padding:28px 30px;min-height:540px;position:relative}
+.view{display:none}.view.on{display:block}
+h2{font:400 38px/1.05 var(--d);margin-bottom:12px}h3{font:400 23px/1.1 var(--d);margin-bottom:8px}
+.quests{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}.quests>*,.det>*{min-width:0}
+.q{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;text-decoration:none;border:4px solid var(--ink);border-radius:14px;background:#fff;padding:10px 16px 10px 10px;margin-bottom:13px;box-shadow:0 5px 0 var(--ink);transition:transform .12s}
+.q:hover,.q.sel{transform:translateX(12px) skew(-3deg);background:#ffe0a8}
+.q svg{width:62px;height:62px}.q b{font:400 22px var(--d);display:block}.q small{font-weight:700}
+.st{font:400 15px var(--d);border:3px solid var(--ink);border-radius:30px;padding:3px 12px;background:var(--sky);white-space:nowrap}
+.st.done{background:#a9df6c}.st.fail{background:var(--berry);color:#fff}
+.peek{background:var(--or);border:4px solid var(--ink);border-radius:14px;padding:20px;transform:rotate(1.2deg);box-shadow:0 6px 0 var(--ink)}
+.peek svg{width:100%;display:block;border:4px solid var(--ink);border-radius:10px;margin-bottom:12px}
+.obj{list-style:none}.obj li{padding:5px 0 5px 34px;position:relative;font-weight:700}
+.obj li:before{content:"";position:absolute;left:0;top:8px;width:19px;height:19px;border:3px solid var(--ink);border-radius:5px;background:#fff}
+.obj li.y:before{background:#a9df6c}.obj li.y:after{content:"✔";position:absolute;left:3px;top:4px;font-weight:900}
+.go{display:inline-flex;align-items:center;min-height:52px;font:400 22px var(--d);background:var(--berry);color:#fff;border:4px solid var(--ink);border-radius:40px;padding:6px 28px;box-shadow:0 5px 0 var(--ink);text-decoration:none;margin-top:14px}
+.scroll{overflow-x:auto}.scroll svg{width:100%;min-width:640px;height:auto;display:block}
+svg text{font-family:'Nunito',sans-serif;font-weight:900;fill:#3B1F2B}
+.inv{display:grid;grid-template-columns:repeat(4,1fr) 340px;gap:14px}
+.slot{aspect-ratio:1;border:4px solid var(--ink);border-radius:16px;background:#f0deb4;box-shadow:inset 0 7px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:900;padding:6px;text-align:center}
+.slot svg{width:58%;height:58%}.slot.sel,.slot:hover{background:var(--or)}
+.tip{grid-column:5;grid-row:1/span 2;background:var(--ink);color:var(--cream);border-radius:16px;padding:22px}
+.tip h3{color:var(--or)}
+#project{display:none}
+body:has(#project:target) #landing{display:none}#project:target{display:block}
+.det{display:grid;grid-template-columns:1fr 1.6fr;gap:28px}
+.back{display:inline-flex;align-items:center;min-height:44px;font:400 20px var(--d);background:#fff;border:4px solid var(--ink);border-radius:30px;padding:2px 20px;text-decoration:none;margin-bottom:14px}
+.map{border:4px solid var(--ink);border-radius:14px;background:#b9e48a}
+.fails{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fails div{background:#fff;border:4px solid var(--ink);border-radius:14px;padding:12px 14px;transform:rotate(-1deg)}
+.fails div:nth-child(2){transform:rotate(1deg)}.fails b{font:400 19px var(--d);color:var(--berry);display:block}
+.doc{background:#fff;border:4px dashed var(--ink);padding:14px 18px;margin:16px 0;border-radius:6px}
+.save{display:flex;gap:16px;align-items:center;background:var(--sky);border:4px solid var(--ink);border-radius:14px;padding:12px;margin-top:20px;box-shadow:0 6px 0 var(--ink)}
+.save .img{width:220px;aspect-ratio:16/9;flex:none;border:4px dashed var(--ink);border-radius:8px;display:grid;place-items:center;font-weight:900;background:#ffffff80}
+@media(max-width:1000px){.quests,.det{grid-template-columns:minmax(0,1fr)}.inv{grid-template-columns:repeat(4,1fr)}.tip{grid-column:1/-1;grid-row:auto}}
+@media(max-width:640px){
+.wrap{padding:14px 12px 104px}h1{font-size:54px;-webkit-text-stroke-width:8px}
+.top{align-items:center}.who{font-size:13px;padding:6px 10px}
+.panel{padding:18px 14px;margin-top:20px;min-height:0;box-shadow:0 8px 0 var(--ink)}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--ink);padding:8px 8px 14px;z-index:9;border-radius:22px 22px 0 0}
+.tabs button,.tabs button[aria-selected=true]{flex:1;transform:none;margin:0 3px;padding:6px 0;font-size:15px;border-radius:14px;border-bottom:4px solid var(--ink);min-height:58px}
+.tabs button span{transform:none}
+.q{grid-template-columns:52px 1fr;}.q svg{width:52px;height:52px}.q .st{grid-column:2;justify-self:start}.q:hover,.q.sel{transform:none}
+.peek{display:none}
+.inv{grid-template-columns:repeat(2,1fr)}
+.fails{grid-template-columns:1fr}.save{flex-direction:column;align-items:stretch}.save .img{width:100%}
+h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="1440" height="900" fill="#7CCBF2"/><circle cx="1180" cy="170" r="150" fill="#fff0a8" opacity=".6"/><circle cx="1180" cy="170" r="95" fill="#FFD24A"/>
+  <g fill="#fff"><path id="cl" d="M120 180q10-50 70-40 30-55 95-20 60-10 65 40 40 5 35 35H100q-10-12 20-15z"/><use href="#cl" transform="translate(620 -70) scale(.8)"/></g>
+  <path d="M0 560l230-230 130 130 170-190 260 300 210-210 190 190 250-160v510H0z" fill="#8fb8d8"/>
+  <path d="M0 620q260-200 560-40t520-60 360-10v390H0z" fill="#8ccf5c"/><path d="M0 760q340-160 700-30t740-70v240H0z" fill="#5fae4a"/>
+  <g fill="#2f7d4b"><path id="tr" d="M150 640l45-120 45 120z"/><use href="#tr" x="70" y="30"/><use href="#tr" x="980" y="10"/><use href="#tr" x="1060" y="60"/><use href="#tr" x="1140" y="20"/></g>
+  <path d="M620 900q30-140 190-170t90-130" stroke="#FFF4D9" stroke-width="46" fill="none"/>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-lamp" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#3B1F2B"/><circle cx="32" cy="34" r="22" fill="#FFD24A" opacity=".35"/><path d="M22 24h20l5 26H17z" fill="#FF9A3C"/><path d="M24 24q8-18 16 0" fill="none" stroke="#FFF4D9" stroke-width="4"/><circle cx="32" cy="37" r="7" fill="#FFF4D9"/></symbol>
+<symbol id="i-kettle" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#C4356B"/><path d="M16 50q-4-28 16-28t16 28z" fill="#FFF4D9"/><path d="M45 34l14-10-6 18z" fill="#FFF4D9"/><path d="M23 22q9-16 18 0" fill="none" stroke="#3B1F2B" stroke-width="5"/><path d="M12 50h40v7H12z" fill="#3B1F2B"/></symbol>
+<symbol id="i-moss" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#5fae4a"/><path d="M10 10h20v20H10zM34 34h20v20H34z" fill="#FFF4D9"/><path d="M34 10h20v20H34zM10 34h20v20H10z" fill="#2f7d4b"/><path d="M20 20h24v24H20" fill="none" stroke="#FFD24A" stroke-width="5"/></symbol>
+<symbol id="i-ferry" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#456fae"/><circle cx="48" cy="15" r="7" fill="#FFF4D9"/><path d="M10 34h44l-9 14H19z" fill="#FF9A3C"/><path d="M21 23h22v11H21z" fill="#FFF4D9"/><path d="M4 50q8-6 14 0t14 0 14 0 14 0v10H4z" fill="#7CCBF2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 64 64"><path d="M14 6h28l12 12v40H14z" fill="#FFF4D9" stroke="#3B1F2B" stroke-width="4"/><path d="M42 6v12h12" fill="#FF9A3C" stroke="#3B1F2B" stroke-width="3"/><path d="M22 28h24M22 37h24M22 46h15" stroke="#3B1F2B" stroke-width="4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 64 64"><rect x="7" y="8" width="50" height="48" rx="6" fill="#fff" stroke="#3B1F2B" stroke-width="4"/><path d="M16 46V34h8v12zM28 46V22h8v24zM40 46V30h8v16z" fill="#C4356B"/></symbol>
+<symbol id="i-flow" viewBox="0 0 64 64"><path d="M32 16v16M32 32L16 46M32 32l16 14" stroke="#3B1F2B" stroke-width="5"/><g fill="#7CCBF2" stroke="#3B1F2B" stroke-width="4"><circle cx="32" cy="14" r="9"/><circle cx="16" cy="48" r="9"/><rect x="39" y="40" width="18" height="17"/></g></symbol>
+<symbol id="i-scroll" viewBox="0 0 64 64"><path d="M12 14h40v36H12z" fill="#ffe0a8" stroke="#3B1F2B" stroke-width="4"/><g fill="#C4356B" stroke="#3B1F2B" stroke-width="3"><rect x="6" y="8" width="52" height="10" rx="5"/><rect x="6" y="46" width="52" height="10" rx="5"/></g><path d="M20 28h24M20 37h18" stroke="#3B1F2B" stroke-width="4"/></symbol>
+</svg>
+
+<div class="wrap">
+<header class="top"><h1>PAUSED</h1><div class="who">Designer Name · Game designer<a href="mailto:hello@example.com">✉ hello@example.com</a></div></header>
+
+<main id="landing">
+<div class="tabs" role="tablist" aria-label="Menu">
+  <button role="tab" aria-selected="true" data-t="quests"><span>QUESTS</span></button>
+  <button role="tab" aria-selected="false" data-t="skills"><span>SKILL TREE</span></button>
+  <button role="tab" aria-selected="false" data-t="inv"><span>INVENTORY</span></button>
+  <button role="tab" aria-selected="false" data-t="map"><span>MAP</span></button>
+</div>
+<div class="panel">
+  <div class="view on" id="v-quests"><div class="quests">
+    <div><h2>Quest log</h2>
+      <a class="q sel" href="#project"><svg><use href="#i-lamp"/></svg><div><b>Lantern Tax</b><small>Make spending feel dangerous</small></div><span class="st">ACTIVE</span></a>
+      <a class="q" href="#project"><svg><use href="#i-kettle"/></svg><div><b>Kettle Siege</b><small>Get two players arguing, kindly</small></div><span class="st done">COMPLETE</span></a>
+      <a class="q" href="#project"><svg><use href="#i-moss"/></svg><div><b>Moss Circuit</b><small>Teach a rule without text</small></div><span class="st done">COMPLETE</span></a>
+      <a class="q" href="#project"><svg><use href="#i-ferry"/></svg><div><b>Night Ferry</b><small>40 passengers, 3 seats</small></div><span class="st fail">SHELVED</span></a>
+    </div>
+    <div class="peek">
+      <svg viewBox="0 0 400 200" role="img" aria-label="Placeholder key art for Lantern Tax"><rect width="400" height="200" fill="#4a2a52"/><circle cx="200" cy="120" r="110" fill="#FF9A3C" opacity=".3"/><circle cx="200" cy="120" r="66" fill="#FFD24A" opacity=".5"/><path d="M0 200V90l40-30 36 34v-20l40-12v138zM284 200V70l34-34 34 34 48-14v144z" fill="#2a1520"/><path d="M0 172q200-34 400 0v28H0z" fill="#6c3b4f"/><path d="M186 120h28l8 40h-44z" fill="#FF9A3C" stroke="#3B1F2B" stroke-width="5"/><path d="M190 120q10-26 20 0" fill="none" stroke="#FFF4D9" stroke-width="5"/><circle cx="200" cy="140" r="9" fill="#FFF4D9"/></svg>
+      <h3>Current objectives</h3>
+      <ul class="obj"><li class="y">Cut the second currency</li><li class="y">Read the game with no HUD</li><li>Make night 6 survivable but rude</li></ul>
+      <a class="go" href="#project">Open quest ▶</a>
+    </div>
+  </div></div>
+
+  <div class="view" id="v-skills"><h2>Skill tree</h2><div class="scroll">
+    <svg viewBox="0 0 1100 440" role="img" aria-label="Skill tree branching from Design into systems, levels and research">
+      <path d="M550 380V290M550 290L220 210M550 290V200M550 290l330-80M220 210L110 90M220 210l110-120M550 200V80M880 210L770 90M880 210l110-120" stroke="#3B1F2B" stroke-width="10" fill="none"/>
+      <g stroke="#3B1F2B" stroke-width="6"><circle cx="550" cy="375" r="52" fill="#C4356B"/><g fill="#FF9A3C"><circle cx="220" cy="210" r="46"/><circle cx="550" cy="200" r="46"/><circle cx="880" cy="210" r="46"/></g><g fill="#a9df6c"><circle cx="110" cy="90" r="38"/><circle cx="330" cy="90" r="38"/><circle cx="550" cy="80" r="38"/><circle cx="770" cy="90" r="38"/></g><circle cx="990" cy="90" r="38" fill="#cbbfae" stroke-dasharray="10 6"/></g>
+      <g text-anchor="middle" font-size="19"><text x="550" y="382" style="fill:#fff">DESIGN</text><text x="220" y="216">Systems</text><text x="550" y="206">Levels</text><text x="880" y="216">Research</text><text x="110" y="150">Economy</text><text x="330" y="150">State machines</text><text x="550" y="140">Greybox flow</text><text x="770" y="150">Playtests</text><text x="990" y="150">Telemetry (learning)</text></g>
+    </svg></div></div>
+
+  <div class="view" id="v-inv"><h2>Inventory: design docs</h2><div class="inv">
+    <button class="slot sel" data-n="Economy one-pager" data-d="Lantern Tax. One resource, three uses, and a list of things we refuse to add. 1 page."><svg><use href="#i-doc"/></svg>Economy</button>
+    <button class="slot" data-n="Tuning sheet" data-d="Every number with its old value and the playtest that changed it. 140 rows."><svg><use href="#i-chart"/></svg>Tuning</button>
+    <button class="slot" data-n="State machine" data-d="Kettle Siege stove: cold, warm, boiling, scalded. All 11 transitions."><svg><use href="#i-flow"/></svg>States</button>
+    <button class="slot" data-n="Level bible" data-d="Moss Circuit teaching order: one idea per room, tested in the next."><svg><use href="#i-scroll"/></svg>Levels</button>
+    <div class="tip" aria-live="polite"><h3 id="tn">Economy one-pager</h3><p id="td">Lantern Tax. One resource, three uses, and a list of things we refuse to add. 1 page.</p><a class="go" href="#project">Read it ▶</a></div>
+    <button class="slot" data-n="Playtest notes" data-d="31 sessions. What people did, in order. Opinions kept in a separate column."><svg><use href="#i-doc"/></svg>Notes</button>
+    <button class="slot" data-n="Cut list" data-d="Dead features and why. The most reread file I own."><svg><use href="#i-scroll"/></svg>Cut list</button>
+    <button class="slot" data-n="Empty slot" data-d="Reserved for your brief.">?</button>
+    <button class="slot" data-n="Empty slot" data-d="Reserved for your brief.">?</button>
+  </div></div>
+
+  <div class="view" id="v-map"><h2>Map: how a game gets made</h2><div class="scroll">
+    <svg viewBox="0 0 1100 420" role="img" aria-label="Process map from question to paper prototype to playtest, looping, then ship">
+      <rect width="1100" height="420" rx="20" fill="#b9e48a"/><path d="M0 330q200-60 420 30t680-40v100H0z" fill="#7CCBF2"/>
+      <path d="M90 270C180 270 180 110 300 120S420 280 540 260 660 90 780 120 900 250 1010 190" fill="none" stroke="#FFF4D9" stroke-width="30"/><path d="M90 270C180 270 180 110 300 120S420 280 540 260 660 90 780 120 900 250 1010 190" fill="none" stroke="#3B1F2B" stroke-width="5" stroke-dasharray="14 12"/>
+      <path d="M760 90C640 0 420 0 310 90" fill="none" stroke="#C4356B" stroke-width="8" stroke-dasharray="4 12"/>
+      <g stroke="#3B1F2B" stroke-width="6" fill="#FF9A3C"><circle cx="90" cy="270" r="32"/><circle cx="300" cy="120" r="32"/><circle cx="540" cy="260" r="32"/><circle cx="780" cy="120" r="32"/><path d="M1010 130l20 42 46 6-34 32 9 46-41-23-41 23 9-46-34-32 46-6z" fill="#C4356B"/></g>
+      <g text-anchor="middle" font-size="20"><text x="90" y="278">1</text><text x="300" y="128">2</text><text x="540" y="268">3</text><text x="780" y="128">4</text><text x="100" y="330">The question</text><text x="300" y="185">Paper proto</text><text x="540" y="318">Greybox</text><text x="780" y="185">Playtest</text><text x="1005" y="285">Ship it</text><text x="540" y="48">failed? back to paper</text></g>
+    </svg></div></div>
+</div>
+</main>
+
+<section id="project">
+<div class="panel" style="margin-top:22px">
+  <a class="back" href="#">◀ Quest log</a>
+  <div class="det">
+    <div><h2>Lantern Tax</h2><span class="st">ACTIVE QUEST</span>
+      <p style="margin:12px 0"><b>Design problem:</b> players hoarded coins and never took risks. So oil is now your money, your health and how far you can see.</p>
+      <h3>Objectives</h3>
+      <ul class="obj"><li class="y">One resource, three uses</li><li class="y">Player understands the tax by night 2</li><li class="y">At least two routes worth taking</li><li>Night 6 win rate near 1 in 4</li></ul>
+      <div class="doc"><h3>Doc excerpt §3</h3>"Darkness is the price tag. If a player has to open a menu to know they're poor, the design has failed."</div>
+    </div>
+    <div><h3>Level flow, night 1</h3><div class="scroll">
+      <svg class="map" viewBox="0 0 700 420" role="img" aria-label="Annotated level flow: lamp house to market to either bridge or cellars, then chapel and home">
+        <path d="M0 250q180-40 350 20t350-30v60q-180-30-350 30T0 290z" fill="#7CCBF2"/>
+        <path d="M90 350L150 170 330 110 560 130" fill="none" stroke="#FFF4D9" stroke-width="22"/><path d="M150 170L380 340 590 320 560 130" fill="none" stroke="#FFF4D9" stroke-width="22" stroke-dasharray="26 8"/>
+        <circle cx="90" cy="350" r="62" fill="#FFD24A" opacity=".45"/>
+        <g stroke="#3B1F2B" stroke-width="5"><path d="M62 350v-30l28-22 28 22v30z" fill="#FF9A3C"/><g fill="#FFF4D9"><rect x="115" y="145" width="70" height="50" rx="8"/><rect x="290" y="85" width="80" height="50" rx="8"/><rect x="345" y="315" width="80" height="50" rx="8" fill="#C4356B"/><rect x="520" y="105" width="90" height="55" rx="8"/><rect x="555" y="295" width="75" height="50" rx="8"/></g></g>
+        <g text-anchor="middle" font-size="15"><text x="90" y="392">START · 10 oil</text><text x="150" y="175">Market</text><text x="330" y="115">Bridge</text><text x="385" y="345" style="fill:#fff">Cellars</text><text x="565" y="138">Chapel</text><text x="592" y="325">Docks</text></g>
+        <g font-size="14"><text x="190" y="60">safe route: 4 streets, low loot</text><text x="190" y="405">risky route: guard + best loot</text><text x="460" y="80">gate: pay 3 to open</text><text x="30" y="135">teach: trade here</text></g>
+        <path d="M300 66l20 20M320 397l30-30M520 86l20 18M80 140l34 16" stroke="#3B1F2B" stroke-width="3" fill="none"/>
+      </svg></div>
+      <div class="save"><div class="img">BUILD 16:9</div><div><h3>Load build</h3><p><b>Save slot 1</b> · v0.14 · Night 3 · about 10 min</p><button class="go" type="button">Load ▶</button></div></div>
+    </div>
+  </div>
+  <h3 style="margin-top:26px;font-size:28px">Failed attempts</h3>
+  <div class="fails">
+    <div><b>✖ The oil bank</b>Testers banked everything and played safe. Removed; bribes are now the thing to save for.</div>
+    <div><b>✖ Pitch black at 0</b>Read as a crash. Now one dim turn to limp home, and it is the best moment in the game.</div>
+    <div><b>✖ 5 districts at once</b>Night 1 overwhelmed people. Docks and Chapel unlock after the first tax.</div>
+  </div>
+</div>
+</section>
+</div>
+
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);document.getElementById('v-'+t.dataset.t).classList.toggle('on',i===j)})}
+tabs.forEach((t,i)=>t.onclick=()=>sel(i));
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||location.hash==='#project'||e.target.closest('.scroll'))return;
+  const i=(tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')+d+tabs.length)%tabs.length;sel(i);tabs[i].focus()});
+document.querySelectorAll('.slot').forEach(s=>{const show=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.toggle('sel',x===s));tn.textContent=s.dataset.n;td.textContent=s.dataset.d};s.onclick=s.onfocus=s.onmouseenter=show});
+addEventListener('hashchange',()=>scrollTo(0,0));
+</script>
+</body>
+</html>

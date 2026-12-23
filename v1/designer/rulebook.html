@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Name — The Rulebook</title>
+<meta name="description" content="A game designer portfolio printed as a board game rulebook: components list, numbered rules, and one chapter per project.">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Alegreya+Sans:ital,wght@0,400;0,500;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E4EFE3;--forest:#17402E;--tom:#E5452F;--mus:#EDB52B;--slab:'Alfa Slab One',Rockwell,serif;--sans:'Alegreya Sans',Candara,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0f2c20;scroll-behavior:auto}
+body{font:18px/1.45 var(--sans);color:var(--forest);padding:28px;background:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 0) 0 0/14px 14px,#17402E;min-height:100vh}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:4px solid var(--tom);outline-offset:2px}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1360px;margin:0 auto;background:var(--paper);box-shadow:0 26px 50px #0007,0 6px 0 #b9ccb8,0 11px 0 #9fb59e;position:relative}
+.spread:after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 40px);width:80px;background:linear-gradient(90deg,transparent,#17402e22 45%,#17402e55 50%,#17402e11 56%,transparent);pointer-events:none}
+.page{padding:44px 54px 60px;position:relative;min-width:0}
+.folio{position:absolute;bottom:18px;font-family:var(--slab);font-size:16px}.page:first-child .folio{left:54px}.page:last-child .folio{right:54px}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.02}
+h1{font-size:64px;color:var(--tom);text-shadow:3px 3px 0 var(--mus)}
+.lede{font-size:21px;max-width:30em;margin:10px 0 0}
+.band{display:flex;justify-content:space-between;align-items:center;background:var(--forest);color:var(--paper);padding:8px 16px;margin:26px 0 16px;font:400 24px var(--slab)}
+.band small{font:500 16px var(--sans)}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.part{display:flex;gap:12px;align-items:center;text-decoration:none;border:3px solid var(--forest);padding:10px;background:#fff6;min-height:104px;transition:transform .15s}
+.part:hover{transform:rotate(-1.2deg) translateY(-2px);background:#fff}
+.part svg{width:84px;height:84px;flex:none}
+.part b{font:400 19px/1.1 var(--slab);display:block}.part span{font-size:15px;display:block;line-height:1.25}
+.part i{font-style:normal;font-weight:800;color:var(--tom)}
+.rule{display:grid;grid-template-columns:48px 1fr;margin:0 0 9px}.rule b{font:400 17px var(--slab);color:var(--tom);padding-top:2px}
+.xr{font-weight:800;border-bottom:3px solid var(--mus);text-decoration:none;white-space:nowrap}
+h3{font-size:24px;margin:20px 0 10px}
+.note{border:3px dashed var(--tom);padding:12px 16px;margin-top:18px;background:#fff7;transform:rotate(-.6deg)}
+.contact{display:inline-block;background:var(--tom);color:#fff;font:400 20px var(--slab);text-decoration:none;padding:12px 20px;margin-top:18px;box-shadow:4px 4px 0 var(--forest)}
+#project{display:none}
+body:has(#project:target) #landing{display:none}#project:target{display:grid}
+.chap{font:400 120px/.8 var(--slab);color:var(--mus);float:left;margin:0 18px 0 0;-webkit-text-stroke:3px var(--forest)}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:800;margin:-14px 0 10px}
+h2{font-size:44px}
+svg text{font-family:var(--sans);font-weight:800;fill:var(--forest)}
+figure{margin:0 0 6px}figcaption{font-size:14px;font-style:italic;margin-top:4px}
+.dia{width:100%;height:auto;border:3px solid var(--forest);background:#fff8;display:block}
+.example{background:var(--mus);padding:16px 18px;border:3px solid var(--forest);margin:18px 0}
+.example h3{margin:0 0 6px;font-size:20px}
+.doc{background:#fff;padding:18px 20px;box-shadow:5px 5px 0 #17402e33;margin:16px 0;border-top:12px solid var(--forest)}
+.doc code{font:800 16px var(--sans);background:var(--paper);padding:0 4px}
+.errata{border:4px solid var(--tom);margin-top:18px;background:#fff7}
+.errata h3{background:var(--tom);color:#fff;margin:0;padding:8px 14px}
+.errata table{width:100%;border-collapse:collapse;font-size:16px}.errata td,.errata th{border-bottom:2px solid #e5452f55;padding:8px 10px;text-align:left;vertical-align:top}
+.play{display:flex;gap:16px;align-items:center;border:3px solid var(--forest);padding:12px;background:var(--forest);color:var(--paper);margin-top:18px}
+.play .slot{flex:none;width:170px;aspect-ratio:16/9;border:3px dashed var(--mus);display:grid;place-items:center;font-weight:800;color:var(--mus)}
+.play button{font:400 19px var(--slab);background:var(--mus);color:var(--forest);border:0;padding:10px 18px;margin-top:6px;min-height:44px;cursor:pointer}
+.bar{display:none}
+@media(max-width:860px){
+body{padding:0 0 66px;background:var(--paper)}
+.spread,#project:target{display:block;box-shadow:none}.spread:after{display:none}
+.page{padding:26px 18px 34px;border-bottom:3px solid var(--forest);box-shadow:inset 0 -18px 18px -18px #17402e55}
+.page:last-child{border:0}
+.folio{display:none}h1{font-size:44px}h2{font-size:34px}.chap{font-size:88px}
+.parts{grid-template-columns:1fr}
+.play{flex-direction:column;align-items:stretch}.play .slot{width:100%}
+.bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--forest);z-index:5;border-top:4px solid var(--mus)}
+.bar a{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--paper);text-decoration:none;font-size:13px;line-height:1.1}
+.bar a b{font:400 20px var(--slab);color:var(--mus)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cards" viewBox="0 0 100 100"><g stroke="#17402E" stroke-width="3"><rect x="14" y="20" width="44" height="64" rx="5" fill="#E5452F" transform="rotate(-16 36 52)"/><rect x="28" y="16" width="44" height="64" rx="5" fill="#E4EFE3"/><rect x="42" y="20" width="44" height="64" rx="5" fill="#EDB52B" transform="rotate(14 64 52)"/></g><path d="M58 38c10 10 12 22 2 28-12 0-14-14-2-28z" fill="#17402E" transform="rotate(14 64 52)"/></symbol>
+<symbol id="meeples" viewBox="0 0 100 100"><ellipse cx="52" cy="88" rx="42" ry="7" fill="#17402E33"/><path id="mp" d="M32 18c8 0 11 6 9 12 8 4 17 8 16 14-1 5-10 3-13 4 3 10 11 22 9 30-4 4-13 3-17 1l-4-12-4 12c-4 2-13 3-17-1-2-8 6-20 9-30-3-1-12 1-13-4-1-6 8-10 16-14-2-6 1-12 9-12z" fill="#E5452F" stroke="#17402E" stroke-width="3"/><g transform="translate(40 6) scale(.9)"><path d="M32 18c8 0 11 6 9 12 8 4 17 8 16 14-1 5-10 3-13 4 3 10 11 22 9 30-4 4-13 3-17 1l-4-12-4 12c-4 2-13 3-17-1-2-8 6-20 9-30-3-1-12 1-13-4-1-6 8-10 16-14-2-6 1-12 9-12z" fill="#EDB52B" stroke="#17402E" stroke-width="3"/></g></symbol>
+<symbol id="tiles" viewBox="0 0 100 100"><g stroke="#17402E" stroke-width="3"><path d="M30 8l22 12v26L30 58 8 46V20z" fill="#EDB52B"/><path d="M74 8l20 12v26L74 58 52 46V20z" fill="#E4EFE3"/><path d="M52 46l22 12v26L52 96 30 84V58z" fill="#17402E"/></g><path d="M14 40q16-18 32-4M58 24q14 24 30 8" fill="none" stroke="#E5452F" stroke-width="6"/><circle cx="52" cy="71" r="10" fill="#EDB52B"/></symbol>
+<symbol id="tokens" viewBox="0 0 100 100"><g stroke="#17402E" stroke-width="3"><ellipse cx="36" cy="72" rx="28" ry="14" fill="#E5452F"/><ellipse cx="36" cy="62" rx="28" ry="14" fill="#E4EFE3"/><ellipse cx="36" cy="52" rx="28" ry="14" fill="#E5452F"/><circle cx="68" cy="36" r="26" fill="#EDB52B"/><circle cx="68" cy="36" r="17" fill="none"/></g><path d="M68 22l4 10h11l-9 7 4 11-10-7-10 7 4-11-9-7h11z" fill="#17402E"/></symbol>
+<symbol id="dice" viewBox="0 0 100 100"><g stroke="#17402E" stroke-width="3" stroke-linejoin="round"><path d="M50 8l38 20-38 20-38-20z" fill="#fff"/><path d="M12 28l38 20v44L12 72z" fill="#E4EFE3"/><path d="M88 28L50 48v44l38-20z" fill="#EDB52B"/></g><g fill="#E5452F"><ellipse cx="50" cy="28" rx="8" ry="5"/><circle cx="23" cy="45" r="4"/><circle cx="38" cy="72" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="69" cy="62" r="4"/><circle cx="76" cy="70" r="4"/></g></symbol>
+<symbol id="track" viewBox="0 0 100 100"><rect x="6" y="22" width="88" height="62" rx="4" fill="#17402E"/><path d="M16 72h20V54h22V36h26" fill="none" stroke="#EDB52B" stroke-width="10" stroke-dasharray="9 3"/><g fill="#E4EFE3" stroke="#17402E" stroke-width="3"><path d="M62 12h24l-6 10 6 10H62z" fill="#E5452F"/><rect x="60" y="10" width="4" height="34"/><circle cx="18" cy="70" r="9"/></g></symbol>
+</svg>
+
+<main id="landing" class="spread">
+<section class="page">
+  <h1>Designer<br>Name</h1>
+  <p class="lede">Game designer. Systems first, pictures second. Ages 18+, plays in about 6 minutes.</p>
+  <div class="band" id="components">Components <small>6 in this box</small></div>
+  <div class="parts">
+    <a class="part" href="#project"><svg><use href="#tokens"/></svg><div><b>Lantern Tax</b><span>Roguelite where light is money and health. <i>p.6</i></span></div></a>
+    <a class="part" href="#project"><svg><use href="#meeples"/></svg><div><b>Kettle Siege</b><span>2-player co-op defence about one shared stove. <i>p.10</i></span></div></a>
+    <a class="part" href="#project"><svg><use href="#tiles"/></svg><div><b>Moss Circuit</b><span>Puzzle tiles that grow where you don't look. <i>p.14</i></span></div></a>
+    <a class="part" href="#project"><svg><use href="#cards"/></svg><div><b>Night Ferry</b><span>Narrative card game, 40 passengers, 3 seats. <i>p.18</i></span></div></a>
+    <a class="part" href="#project"><svg><use href="#dice"/></svg><div><b>Loaded Picnic</b><span>Dice drafting with ants. 41 prototypes. <i>p.22</i></span></div></a>
+    <a class="part" href="#project"><svg><use href="#track"/></svg><div><b>Switchback</b><span>Level design study: one hill, 9 routes. <i>p.24</i></span></div></a>
+  </div>
+  <span class="folio">2</span>
+</section>
+<section class="page">
+  <h2 id="how">How to play<br>this portfolio</h2>
+  <h3>1. Setup</h3>
+  <div class="rule"><b>1.1</b><p>Pick any component on page 2. Each one opens a chapter with its design problem and its rules.</p></div>
+  <div class="rule"><b>1.2</b><p>Short on time? Play only <a class="xr" href="#project">Chapter 3: Lantern Tax</a>.</p></div>
+  <h3>2. Turn order (my process)</h3>
+  <div class="rule"><b>2.1</b><p>Write the problem as one sentence before drawing anything.</p></div>
+  <div class="rule"><b>2.2</b><p>Build the ugliest playable version: index cards, coins, a spreadsheet.</p></div>
+  <div class="rule"><b>2.3</b><p>Playtest. Write down what players <em>did</em>, not what they said.</p></div>
+  <div class="rule"><b>2.4</b><p>Cut one thing. Return to <span class="xr">2.2</span> until nobody asks a rules question.</p></div>
+  <h3>3. Winning</h3>
+  <div class="rule"><b>3.1</b><p>Failed ideas are kept in the <span class="xr">Errata</span> of each chapter. They count.</p></div>
+  <div class="rule"><b>3.2</b><p>Design docs and playable builds are listed before art, on purpose.</p></div>
+  <div class="note"><strong>Designer's note:</strong> Role: ___ · Based in ___ · Available from 20XX. The rulebook fits on two pages; the games took longer.</div>
+  <a class="contact" id="contact" href="mailto:hello@example.com">Write to hello@example.com</a>
+  <span class="folio">3</span>
+</section>
+</main>
+
+<main id="project" class="spread">
+<section class="page">
+  <a class="back" href="#">← Back to components (p.2)</a>
+  <div><span class="chap">3</span><h2>Lantern Tax</h2><p class="lede">Roguelite · solo · prototype 14 · Role: ___</p></div>
+  <p style="clear:both;margin-top:16px"><strong>Design problem.</strong> Players hoarded currency and never took risks. Can spending money <em>be</em> the risk? Here, lamp oil is your health, your vision radius and your wallet.</p>
+  <h3>3.1 Setup</h3>
+  <figure>
+  <svg class="dia" viewBox="0 0 520 250" role="img" aria-label="Board setup: a ring of districts around the lamp house">
+    <g stroke="#17402E" stroke-width="3">
+    <path d="M70 40h100v60H70zM210 22h100v60H210zM350 40h100v60H350zM350 150h100v60H350zM70 150h100v60H70z" fill="#E4EFE3"/>
+    <circle cx="260" cy="150" r="52" fill="#EDB52B"/><circle cx="260" cy="150" r="76" fill="none" stroke-dasharray="7 7"/>
+    <path d="M170 70l40-12M310 58l40 12M400 100v50M120 100v50M170 180h38M312 180h38" fill="none"/></g>
+    <g text-anchor="middle" font-size="15"><text x="260" y="147">LAMP</text><text x="260" y="165">HOUSE</text><text x="120" y="75">Market</text><text x="260" y="57">Toll bridge</text><text x="400" y="75">Cellars</text><text x="400" y="185">Chapel</text><text x="120" y="185">Docks</text><text x="260" y="244">dashed ring = what 5 oil lets you see</text></g>
+  </svg>
+  <figcaption>Fig. 3a. Five districts, shuffled each night. Start with 10 oil.</figcaption></figure>
+  <h3>3.2 Turn order</h3>
+  <figure>
+  <svg class="dia" viewBox="0 0 520 300" role="img" aria-label="Turn loop: move, search, pay tax, trade, repeat">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#E5452F"/></marker></defs>
+    <g fill="none" stroke="#E5452F" stroke-width="5" marker-end="url(#ah)"><path d="M332 52q84 12 92 66"/><path d="M420 188q-8 58-88 66"/><path d="M188 254q-80-8-92-64"/><path d="M96 116q10-56 90-64"/></g>
+    <g stroke="#17402E" stroke-width="3" fill="#fff"><rect x="188" y="24" width="144" height="56"/><rect x="352" y="124" width="144" height="56"/><rect x="188" y="226" width="144" height="56"/><rect x="24" y="124" width="144" height="56" fill="#EDB52B"/></g>
+    <g text-anchor="middle" font-size="17"><text x="260" y="48">① Move</text><text x="260" y="68" font-size="13">−1 oil per street</text><text x="424" y="148">② Search</text><text x="424" y="168" font-size="13">gain goods, make noise</text><text x="260" y="250">③ Pay the tax</text><text x="260" y="270" font-size="13">2 + night number</text><text x="96" y="148">④ Trade</text><text x="96" y="168" font-size="13">goods → oil</text><text x="260" y="160" font-size="22">1 NIGHT</text></g>
+  </svg>
+  <figcaption>Fig. 3b. If you cannot pay ③, the lamp goes out and the run ends.</figcaption></figure>
+  <span class="folio">6</span>
+</section>
+<section class="page">
+  <div class="example"><h3>Example of play</h3><p>Player has <strong>6 oil</strong>. The Cellars are 3 streets away. Walking there and back costs all 6, and the tax is 4. So they take the toll bridge (2 oil, 1 street) and gamble that it drops something to sell. <em>That sentence is the whole game.</em></p></div>
+  <h3>3.3 From the design doc (v0.14)</h3>
+  <div class="doc"><p><strong>§4 Economy.</strong> One resource, three uses. <code>sight = 1 + floor(oil / 3)</code>. Spending must visibly shrink the world, so the price is felt before it is read.</p><p style="margin-top:8px"><strong>Do not add:</strong> a second currency, a bank, or oil storage upgrades. All three let players stop worrying.</p></div>
+  <div class="play"><div class="slot">BUILD 16:9</div><div><b style="font:400 22px var(--slab)">Play build 0.14</b><br>Browser · 10 min · keyboard<br><button type="button">Start build</button></div></div>
+  <div class="errata"><h3>Errata: what failed</h3>
+  <table><tr><th>Tried</th><th>Playtest showed</th><th>Now</th></tr>
+  <tr><td>Oil capped at 20</td><td>Players sat at the cap and coasted</td><td>No cap; tax rises each night</td></tr>
+  <tr><td>Separate coins</td><td>Nobody spent coins before night 5</td><td>Removed. Oil is money</td></tr>
+  <tr><td>Instant death at 0</td><td>Felt like a bug, not a loss</td><td>One dark turn to get home</td></tr></table></div>
+  <span class="folio">7</span>
+</section>
+</main>
+
+<nav class="bar" aria-label="Page numbers">
+  <a href="#"><b>2</b>Parts</a><a href="#how"><b>3</b>Rules</a><a href="#project"><b>6</b>Chapter 3</a><a href="mailto:hello@example.com"><b>✉</b>Write</a>
+</nav>
+</body>
+</html>
